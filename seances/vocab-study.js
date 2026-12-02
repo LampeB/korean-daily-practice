@@ -229,6 +229,7 @@
       const response=await client.from('korean_vocab_introductions').insert(rows);
       if(response.error)throw response.error;
       for(const item of batch)introduced.add(item.source_id);
+      window.dispatchEvent(new Event('vocab-learning-updated'));
       sessionType='learn';novelties=batch;
       const other=reviewPool().filter(x=>!batch.some(y=>y.expression===x.expression)).slice(0,size());
       selected=[...batch,...other];
@@ -334,6 +335,7 @@
           answer_text:answer,is_correct:correct,used_help:helpUsed
         });
         if(error)throw error;
+        window.dispatchEvent(new Event('vocab-learning-updated'));
         totals.answered++;if(correct)totals.correct++;
         feedback.textContent=correct?'Correct.':'À revoir. Réponse attendue : '+item.expression+' — '+item.meaning_fr;
         feedback.textContent+=' Réponse enregistrée dans Supabase.';
