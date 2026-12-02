@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b54">
+  <meta name="description" content="Pratique quotidienne du coréen, avec exercices, écoute et révisions espacées.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Coréen au quotidien</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#today" aria-label="Accueil — Coréen au quotidien"><img src="./icon.svg" width="40" height="40" alt=""><span>Coréen <small>au quotidien</small></span></a>
+    <div class="account"><span class="sync-state" id="sync-state">Mode local</span><button class="button-plain" id="auth-button" type="button" hidden>Se connecter</button></div>
+  </header>
+  <div id="auth-gate" class="container auth-gate" hidden>
+    <section class="card"><p class="eyebrow">ESPACE PERSONNEL</p><h1>Connecte-toi pour continuer</h1><p>La synchronisation cloud est activée. Tes résultats restent associés à ton compte.</p><button class="button-primary" id="gate-signin">Se connecter avec Google</button><p class="muted" id="gate-error"></p></section>
+  </div>
+  <div id="app-shell" class="container">
+    <nav class="tabs" aria-label="Navigation principale"><a href="#today" data-view="today">Aujourd'hui</a><a href="#library" data-view="library">Tous les exercices</a><a href="#progress" data-view="progress">Progression</a><a href="#settings" data-view="settings">Réglages</a></nav>
+    <main id="view" tabindex="-1"></main>
+    <footer>Coréen A1–A2 · Version personnelle · Les contenus servent à s'entraîner, pas à certifier un niveau.</footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
