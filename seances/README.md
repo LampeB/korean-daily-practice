@@ -23,8 +23,25 @@ Le modèle est volontairement vide. Aucune séance pédagogique ne doit être co
 
 ## Progression dans Supabase
 
-Le site affiche une section de suivi pédagogique après connexion, chargée depuis les tables `korean_learning_items`, `korean_lesson_progress`, `korean_item_mastery`, `korean_review_plan` et `korean_corrections` via `progression.js`.
+La page dédiée `progression.html` affiche le suivi pédagogique après connexion, chargé depuis les tables `korean_learning_items`, `korean_lesson_progress`, `korean_item_mastery`, `korean_review_plan` et `korean_corrections` via `progression.js`. Ne jamais réintégrer ce tableau à `index.html` ni à `modele.html` : la page principale sert uniquement aux exercices.
 
 La progression importée conserve les statuts historiques sans présumer une maîtrise. Les anciennes preuves non vérifiées et mentions seules n'accordent aucun niveau. L'enregistrement de la réponse brute reste séparé de la correction par le professeur : le déclencheur SQL n'actualise le niveau et les rappels qu'après insertion d'une correction explicitement classée dans `korean_corrections`.
 
 Les tables sont protégées par RLS ; l'utilisateur connecté peut les lire, pas les modifier depuis le site. Le professeur utilise le connecteur Supabase avec un accès autorisé pour corriger. Ne publier ni réponses personnelles ni exports du registre dans ce dépôt public.
+
+
+## Pages du site et vocabulaire
+
+- `seances/index.html` : exercices seulement, avec sauvegarde des réponses dans Supabase et export Markdown de secours. Ne pas réintégrer l'historique, les leçons et les tableaux de maîtrise à cette page.
+- `seances/progression.html` : leçons, niveaux justifiés, rappels et **historique privé des séances** après connexion.
+- `seances/vocabulaire.html` : recherche et filtres du lexique existant `korean_learning_items` (statut `practiced/introduced/uncertain`), niveaux vérifiés `korean_item_mastery`, et suggestions privées `korean_vocab_candidates`.
+- `seances/portal-auth.js` + `supabase-config.js` : connexion des pages secondaires ; script `supabase-save.js` réservé aux exercices. La clé anon est publique et **ne dispense pas de RLS**.
+- Chaque nouvelle séance remplace `session` dans le **modèle**, sans casser la navigation ni la sauvegarde Supabase.
+
+### Référentiel lexical
+
+Le National Institute of Korean Language publie une liste de **5 965** mots (982 au premier niveau, 2 111 au deuxième et 2 872 au troisième) ; ces trois niveaux **ne sont pas** l'équivalence officielle CECRL A1/A2/B1. Source : https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=71
+
+Le King Sejong Institute propose des cours débutants 1 et 2 qui donnent un ordre d'apprentissage thématique. Source : https://www.iksi.or.kr/lms/main/curriculum.do
+
+Le stock initial de 32 propositions dans Supabase est une **sélection manuelle thématique**, PAS une importation ni une transcription certifiée des 982 mots. Ces propositions ne sont jamais étiquetées « enseignées » sans présentation et pratique documentées. On ajoute 2–3 nouveaux mots par leçon selon le programme. La progression ne mesure jamais l'appartenance à une liste comme une maîtrise. Les véritables valeurs pédagogiques restent privées dans Supabase.

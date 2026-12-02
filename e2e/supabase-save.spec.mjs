@@ -11,9 +11,8 @@ test('enregistre les réponses pour le professeur et confirme seulement après s
  await expect(page.locator('#status')).toContainText('Réponses enregistrées');
  const rows=await page.evaluate(()=>window.savedRows);
  expect(rows).toHaveLength(1);expect(rows[0].answers.responses.w1).toBe('어제 집에서 책을 읽었어요');
- await expect(page.getByText('1 séance(s) enregistrée(s) · 1 réponse(s) envoyée(s)')).toBeVisible();
- await page.getByText('Révisions espacées — modules 1 à 3 — 2 décembre 2026', {exact:false}).last().click();
- await expect(page.getByText('어제 집에서 책을 읽었어요',{exact:false}).last()).toBeVisible();
+ await expect(page.locator('#history-panel')).toHaveCount(0);
+ await expect(page.getByRole('link',{name:'Progression'})).toHaveAttribute('href','./progression.html');
 });
 test('ne prétend pas avoir enregistré quand Supabase refuse',async({page})=>{
  const html=await readFile(new URL('../seances/index.html',import.meta.url),'utf8');

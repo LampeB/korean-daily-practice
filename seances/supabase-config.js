@@ -1,0 +1,2 @@
+// Public browser configuration. Security is enforced by Supabase RLS, not this public anon key.
+window.KOREAN_SUPABASE_CONFIG=Object.freeze({"url":"https://htqmtnapjmivmrjiasyj.supabase.co","anon":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0cW10bmFwam1pdm1yamlhc3lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjY2NzksImV4cCI6MjExMTgwMjY3OX0.8HLufWoeD_RI-_73yjjhGc3hYQO7mko3wRqjwpJCXrI"});
