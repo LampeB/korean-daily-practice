@@ -3,7 +3,7 @@ name: Publish exercise page
 on:
   push:
     branches: [main]
-    paths: ['seances/index.html', '.github/workflows/pages.yml']
+    paths: ['seances/index.html', 'seances/supabase-save.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp seances/index.html _site/index.html
+      - run: mkdir _site && cp seances/index.html seances/supabase-save.js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
