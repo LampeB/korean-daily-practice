@@ -1,1 +1,57 @@
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#23372f;background:#f5f6f1;line-height:1.55;accent-color:#287668}*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:28px 24px 64px;color:#23372f}h1,h2{line-height:1.22;letter-spacing:-.03em}h1{font-size:clamp(28px,5vw,40px);margin:0 0 10px}h2{font-size:19px}button,input,textarea{font:inherit}button{border:1px solid #c8d7ce;border-radius:10px;padding:10px 15px;background:#fff;color:#245a4e;font-weight:650;cursor:pointer}button:hover{background:#edf5ee}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #77aa9a;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}.notice{color:#687a6f}#auth-gate{background:#fff;border:1px solid #e0e9df;border-radius:20px;box-shadow:0 18px 55px #183e2920}#auth-gate .notice{font-size:12px;letter-spacing:.13em;font-weight:750;color:#678579}#auth-gate input{border:1px solid #bdcec4;border-radius:9px;background:#fbfcfa}#password-login,#app-content>button:first-of-type{background:#276e5d;color:white;border-color:#276e5d}#app-content>h1{margin-top:12px}#app-content>.notice{max-width:650px;margin-bottom:24px}#history-panel,.session-progress{background:#fff;border:1px solid #e0e9df;border-radius:16px;box-shadow:0 6px 20px #24463508}#history-panel{padding:18px 20px;margin:0 0 14px}#history-panel h2{margin:0 0 8px}#history-panel p{margin:6px 0}#history-panel details{border-top:1px solid #ebf0e9;padding:10px 0}#history-panel summary{cursor:pointer;font-weight:650}#history-panel details p{font-size:14px}.session-progress{padding:20px;margin:0 0 24px}.session-progress .progress-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.session-progress .progress-heading span{color:#426b5d;font-weight:700;font-size:14px}.session-progress progress{width:100%;height:9px;margin:15px 0 3px;border:0;border-radius:20px;overflow:hidden}.session-progress progress::-webkit-progress-bar{background:#e8eee8}.session-progress progress::-webkit-progress-value{background:#318575;border-radius:20px}.session-progress progress::-moz-progress-bar{background:#318575;border-radius:20px}.session-progress p{font-size:13px;color:#77877c;margin:8px 0 0}#questions{display:grid;gap:12px}.exercise-group{border:1px solid #dde7dd;border-radius:15px;background:#fff;box-shadow:0 5px 16px #2c493108;overflow:hidden}.exercise-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:18px 20px}.exercise-summary::-webkit-details-marker{display:none}.exercise-summary::after{content:'+';font-size:25px;line-height:1;font-weight:300;color:#709082}.exercise-group[open]>.exercise-summary::after{content:'−'}.exercise-heading{display:grid;gap:3px;flex:1;min-width:0}.exercise-heading strong{font-size:17px}.exercise-eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:.13em;color:#759082;font-weight:750}.exercise-state{white-space:nowrap;font-size:12px;font-weight:700;color:#637c70;background:#f0f4ef;padding:5px 9px;border-radius:20px}.is-complete .exercise-state{color:#246a54;background:#e5f4e9}.exercise-content{border-top:1px solid #eaf0e8;padding:4px 20px 14px}.exercise-question{border:0;border-bottom:1px solid #eaf0e8;border-radius:0;padding:16px 0;margin:0}.exercise-question:last-child{border-bottom:0}.exercise-question h2{font-size:16px;letter-spacing:0;margin:0 0 12px}.exercise-question label{display:flex;align-items:center;gap:9px;border:1px solid #e3ebe2;border-radius:10px;padding:9px 11px;background:#fafcf9}.exercise-question label:has(input:checked){border-color:#6ca38c;background:#eef8ef}.exercise-question input[type=radio]{flex:none;width:17px;height:17px}.exercise-question label button{margin-left:auto;font-size:13px;padding:7px 10px}.exercise-question textarea{border:1px solid #becfc1;border-radius:10px;padding:10px;background:#fff}.question-state{display:inline-block;margin:8px 0 0;color:#7a897f;font-size:12px;font-weight:700}.question-state.is-done{color:#28805d}#app-content>button{margin:8px 6px 0 0}#status{color:#426b5d;font-size:14px}#auth-status{font-size:14px;color:#687a6f}@media(max-width:600px){body{padding:18px 14px 40px}.exercise-summary{padding:16px 14px}.exercise-heading strong{font-size:15px}.exercise-state{font-size:11px;padding:4px 7px}.exercise-content{padding:3px 14px 12px}.exercise-question label{flex-wrap:wrap}.exercise-question label button{margin-left:auto}#auth-gate{margin:7vh auto!important;padding:22px!important}}
+
+
+/* Separate private study pages; keep the exercise sheet uncluttered. */
+.site-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid #e0e9df;border-radius:16px;padding:8px;margin-bottom:26px}
+.site-nav a{color:#37675b;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:650;font-size:14px}
+.site-nav a:hover,.site-nav a[aria-current="page"]{background:#e5f4e9;color:#145d48}
+.site-nav button{margin-left:auto;font-size:12px;padding:8px 11px;background:transparent}
+.portal-heading{margin-bottom:20px}
+.portal-heading .notice{max-width:670px}
+.portal-login{max-width:420px;margin:12vh auto;padding:28px;background:#fff;border:1px solid #e0e9df;border-radius:20px}
+.portal-login label{display:block;margin:10px 0 5px}
+.portal-login input{width:100%;padding:10px;border:1px solid #b9cbbf;border-radius:8px}
+.portal-login .notice{font-size:12px;letter-spacing:.07em;color:#527a68;font-weight:700}
+.portal-login button{margin-top:8px;background:#276e5d;color:#fff}
+#pedagogy-mount>#pedagogy-panel{background:#fff;margin:0 0 20px}
+#pedagogy-mount #pedagogy-panel section{border-top:1px solid #e7ece7;margin-top:18px}
+#pedagogy-mount #pedagogy-panel details{padding:10px 0;border-bottom:1px solid #eaf0e8}
+#pedagogy-mount #pedagogy-panel details summary{cursor:pointer;font-weight:600}
+#pedagogy-mount #pedagogy-panel details p{font-size:14px}
+.vocab-intro,.vocab-browser{background:#fff;border:1px solid #e0e9df;border-radius:16px;padding:22px;margin:14px 0 18px}
+.vocab-intro h2{margin-top:0}
+.vocab-intro p{max-width:780px}
+.vocab-sources{font-size:13px}
+.vocab-sources a{color:#246b59}
+.vocab-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px}
+.vocab-stat{border:1px solid #e2ece3;border-radius:11px;padding:12px;background:#f8faf7;display:flex;flex-direction:column;gap:5px}
+.vocab-stat strong{font-size:24px;line-height:1.2;color:#1b6654}
+.vocab-stat span{font-size:12px;color:#516c5e}
+.vocab-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;align-items:center}
+.vocab-filters label{font-size:13px;font-weight:650;color:#527365}
+.vocab-filters input,.vocab-filters select{padding:9px;border:1px solid #c1d0c3;border-radius:9px;background:#fff;width:100%;color:#23372f}
+.vocab-filters label:nth-of-type(1){grid-column:1}
+.vocab-filters label:nth-of-type(2){grid-column:2;grid-row:1}
+.vocab-filters label:nth-of-type(3){grid-column:3;grid-row:1}
+.vocab-filters input{grid-column:1;grid-row:2}
+.vocab-filters select:nth-of-type(1){grid-column:2;grid-row:2}
+.vocab-filters select:nth-of-type(2){grid-column:3;grid-row:2}
+#vocab-status{margin:18px 0 12px;color:#526e5f;font-size:13px}
+.vocab-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.vocab-word{border:1px solid #e4ede3;background:#fafcf9;border-radius:12px;padding:15px}
+.vocab-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.vocab-korean{font-size:21px;line-height:1.3}
+.vocab-tag{font-size:11px;border-radius:6px;padding:4px 6px;max-width:145px;background:#edf2ed;color:#486457;text-align:right}
+.vocab-tag.mastered{background:#daf1e3;color:#196346}
+.vocab-tag.candidates{background:#f0edff;color:#514b80}
+.vocab-meaning{font-size:14px;margin:10px 0 4px}
+.vocab-meta,.vocab-level{color:#6b8273;font-size:12px;margin:3px 0}
+@media(max-width:600px){
+  .site-nav{gap:4px;padding:6px}
+  .site-nav a{padding:8px;font-size:12px}
+  .site-nav button{font-size:11px;padding:6px 8px}
+  .vocab-intro,.vocab-browser{padding:15px}
+  .vocab-filters{grid-template-columns:1fr}
+  .vocab-filters label:nth-of-type(n),.vocab-filters input,.vocab-filters select:nth-of-type(n){grid-column:1;grid-row:auto}
+  .vocab-list{grid-template-columns:1fr}
+}
