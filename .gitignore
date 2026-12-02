@@ -7,3 +7,4 @@ node_modules/
 serviceAccount*.json
 test-results/
 playwright-report/
+supabase/.temp/
