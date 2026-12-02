@@ -1,1 +1,1 @@
-Déposer ici les fichiers Markdown téléchargés après une séance pour que le professeur puisse les lire et les corriger.
+Ne pas déposer de réponses personnelles dans ce dépôt public. Utiliser le dépôt privé https://github.com/LampeB/korean-daily-reponses.
