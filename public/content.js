@@ -108,5 +108,34 @@ export const sets = [
       {id:'d3',prompt:'« Où se trouve la bibliothèque ? »',choices:['도서관이 어디에 있어요?','도서관을 어디에서 가요?','도서관에서 어디에 있어요?'],correct:0,explanation:'어디에 있어요? indique où quelque chose se trouve.'},
       {id:'d4',prompt:'« Je vais en métro au parc. »',choices:['지하철을 공원에서 가요.','지하철로 공원에 가요.','지하철에서 공원으로 읽어요.'],correct:1,explanation:'로 : moyen de transport ; 에 : destination.'}
     ]
+  },
+  {
+    id:'m2m3-audio-nuances',title:'Écoute — choisir la bonne nuance',type:'audio-choice',module:'Modules 2–3',priority:true,
+    description:'Lis la phrase française, écoute les quatre options coréennes et choisis celle qui exprime exactement le bon sens. Les phrases restent masquées jusqu’à la correction.',
+    questions:[
+      {id:'a1',prompt:'Je peux aller au parc. (possibilité)',audioChoices:true,choices:['공원에 갈 수 있어요.','공원에 가고 싶어요.','공원에 가야 해요.','공원에 갈 거예요.'],correct:0,distractorKinds:{1:'vocabulary',2:'grammar',3:'grammar'},explanation:'갈 수 있어요 exprime la capacité ou la possibilité ; les autres options signifient vouloir, devoir et futur.',concepts:['ability-permission']},
+      {id:'a2',prompt:'Je veux lire ce livre.',audioChoices:true,choices:['이 책을 읽을 수 있어요.','이 책을 읽고 싶어요.','이 책을 읽어야 해요.','이 책을 읽었어요.'],correct:1,distractorKinds:{0:'grammar',2:'grammar',3:'grammar'},explanation:'-고 싶어요 exprime l’envie. Les autres formes indiquent possibilité, obligation et passé.',concepts:['ability-permission']},
+      {id:'a3',prompt:'Je dois étudier à la maison.',audioChoices:true,choices:['집에서 공부할 수 있어요.','집에서 공부하고 싶어요.','집에서 공부해야 해요.','집에서 공부할 거예요.'],correct:2,distractorKinds:{0:'grammar',1:'grammar',3:'grammar'},explanation:'-아/어야 해요 exprime l’obligation.',concepts:['ability-permission','particles-place']},
+      {id:'a4',prompt:'Demain, je vais aller à la bibliothèque.',audioChoices:true,choices:['내일 도서관에 갈 수 있어요.','내일 도서관에 가고 싶어요.','내일 도서관에 가야 해요.','내일 도서관에 갈 거예요.'],correct:3,distractorKinds:{0:'grammar',1:'grammar',2:'grammar'},explanation:'-(으)ㄹ 거예요 exprime un projet ou le futur.',concepts:['past-and-plans']}
+    ]
   }
 ];
+
+// Une notion n'est marquée pratiquée que lorsqu'une question y est réellement répondue.
+export const concepts={
+  'ability-permission':{label:'Possibilité, permission et interdiction',module:'Modules 2–3'},
+  'particles-place':{label:'Particules de lieu : 에 / 에서',module:'Modules 1–3'},
+  'particles-recipient':{label:'Particules de destinataire : 한테 / 에게',module:'Modules 1–3'},
+  'particles-direction':{label:'Direction et transport : 로 / 으로',module:'Module 3'},
+  'spacing-spelling':{label:'Espacement et orthographe',module:'Modules 1–3'},
+  'past-and-plans':{label:'Passé et projets',module:'Modules 1–3'},
+  'reading':{label:'Compréhension écrite',module:'Modules 1–3'}, 'listening':{label:'Compréhension orale',module:'Module 3'}
+};
+const conceptMap={
+  'm2m3-contrastes':['ability-permission'],'m1-particules':['particles-place','particles-recipient','particles-direction'],'m1m3-reparations':['spacing-spelling','particles-place','particles-recipient'],'m1m2m3-traduction':['ability-permission','particles-place','particles-recipient'],'m1m3-lecture':['reading','past-and-plans'],'m3-ecoute-1':['listening','ability-permission'],'m3-ecoute-2':['listening','ability-permission'],'m1m2-comprendre':['past-and-plans','ability-permission'],'m1m3-verbes':['ability-permission','past-and-plans'],'m3-directions':['particles-place','particles-direction'],'m2m3-audio-nuances':['listening','ability-permission','past-and-plans']
+};
+for(const set of sets)for(const question of set.questions)question.concepts=conceptMap[set.id]||[set.id];
+// Erreurs connues, classées par règle explicite et jamais par proximité textuelle.
+sets.find(s=>s.id==='m1m3-reparations').questions[1].commonMistakes=[{answer:'도서관에 책을 읽어요',kind:'grammar'}];
+sets.find(s=>s.id==='m1m3-reparations').questions[2].commonMistakes=[{answer:'물을 마셔도 되요',kind:'spelling'}];
+sets.find(s=>s.id==='m1m2m3-traduction').questions[0].commonMistakes=[{answer:'오늘 공원에 가도 돼요',kind:'vocabulary'}];

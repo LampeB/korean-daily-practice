@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateAnswer,updateConceptReview} from '../public/normalize.js';
+import {selectDailySets} from '../public/session.js';
+import {sets} from '../public/content.js';
+test('classe seulement les erreurs et variantes explicitement prévues',()=>{const q={accepted:['갈 수 있어요','갈 수 있습니다'],commonMistakes:[{answer:'가고 싶어요',kind:'vocabulary'}],typoVariants:['갈 수 잇어요']};assert.equal(evaluateAnswer(q,'갈 수 있어요').kind,'correct');assert.equal(evaluateAnswer(q,'갈 수 있습니다').kind,'variant');assert.equal(evaluateAnswer(q,'가고 싶어요').kind,'vocabulary');assert.equal(evaluateAnswer(q,'갈 수 잇어요').kind,'typo');assert.equal(evaluateAnswer(q,'아무 문장').kind,'needs-review');assert.equal(evaluateAnswer(q,'갈 수 있어요',{assisted:true}).kind,'assisted')});
+test('un rappel par notion ne devient pas acquis après une seule réussite',()=>{const first=updateConceptReview(undefined,'correct','2026-12-02');assert.deepEqual(first,{interval:1,due:'2026-12-03',attempts:1,successes:1,lapses:0,lastOutcome:'correct',lastPracticed:'2026-12-02'});const failed=updateConceptReview(first,'grammar','2026-12-03');assert.equal(failed.interval,1);assert.equal(failed.due,'2026-12-04');assert.equal(failed.lapses,1)});
+test('la séance est déterministe et contient une compréhension orale et écrite',()=>{const input={date:'2026-12-02',sets,reviewByConcept:{},count:4};const first=selectDailySets(input),second=selectDailySets(input);assert.deepEqual(first,second);assert.equal(first.length,4);assert.ok(first.some(id=>['listening','audio-choice'].includes(sets.find(s=>s.id===id).type)));assert.ok(first.some(id=>sets.find(s=>s.id===id).type==='reading'))});
