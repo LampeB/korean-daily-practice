@@ -3,7 +3,7 @@ name: Publish exercise page
 on:
   push:
     branches: [main]
-    paths: ['seances/index.html', 'seances/supabase-save.js', 'seances/layout.js', 'seances/style.css', 'seances/progression.js', 'seances/progression.html', 'seances/vocabulaire.html', 'seances/vocabulaire.js', 'seances/portal-auth.js', 'seances/supabase-config.js', '.github/workflows/pages.yml']
+    paths: ['seances/index.html', 'seances/supabase-save.js', 'seances/layout.js', 'seances/style.css', 'seances/progression.js', 'seances/progression.html', 'seances/vocabulaire.html', 'seances/vocabulaire.js', 'seances/vocab-study.js', 'seances/portal-auth.js', 'seances/supabase-config.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,10 +22,10 @@ jobs:
         run: |
           git fetch origin gh-pages
           git worktree add ../published -b pages-deploy origin/gh-pages
-          cp seances/index.html seances/supabase-save.js seances/layout.js seances/style.css seances/progression.js seances/vocabulaire.js seances/portal-auth.js seances/supabase-config.js seances/progression.html seances/vocabulaire.html ../published/
+          cp seances/index.html seances/supabase-save.js seances/layout.js seances/style.css seances/progression.js seances/vocabulaire.js seances/vocab-study.js seances/portal-auth.js seances/supabase-config.js seances/progression.html seances/vocabulaire.html ../published/
           git -C ../published config user.name 'github-actions[bot]'
           git -C ../published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C ../published add index.html supabase-save.js layout.js style.css progression.js vocabulaire.js portal-auth.js supabase-config.js progression.html vocabulaire.html
+          git -C ../published add index.html supabase-save.js layout.js style.css progression.js vocabulaire.js vocab-study.js portal-auth.js supabase-config.js progression.html vocabulaire.html
           if ! git -C ../published diff --cached --quiet; then
             git -C ../published commit -m 'Publier la séance active'
             git -C ../published push origin HEAD:gh-pages

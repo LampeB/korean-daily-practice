@@ -14,6 +14,10 @@ const data={
   korean_vocab_candidates:[
     {candidate_id:'B-001',expression:'아침',meaning_fr:'Matin',category:'temps',suggested_track:'Débutant 1',priority:1},
     {candidate_id:'B-002',expression:'병원',meaning_fr:'Hôpital',category:'lieux',suggested_track:'Débutant 2',priority:2}
+  ],
+  korean_nikl_lexicon:[
+    {entry_id:'NIKL-A-0001',word_original:'가게',word_surface:'가게',part_of_speech:'명사',explanation_ko:'에 가다',frequency_rank:1195,nikl_stage:'A'},
+    {entry_id:'NIKL-A-0002',word_original:'가다01',word_surface:'가다',part_of_speech:'동사',explanation_ko:'학교에',frequency_rank:25,nikl_stage:'A'}
   ]
 };
 async function setup(page,auth){
@@ -40,7 +44,7 @@ async function setup(page,auth){
 test('vocabulary distinguishes practiced, merely mentioned, confirmed mastery and future words',async({page})=>{
   await setup(page,true);
   await expect(page.getByRole('heading',{name:'Mon vocabulaire'})).toBeVisible();
-  await expect(page.locator('.vocab-word')).toHaveCount(6);
+  await expect(page.locator('.vocab-word')).toHaveCount(8);
   await expect(page.locator('#vocab-summary')).toContainText('4');
   await expect(page.locator('#vocab-summary')).toContainText('2');
   await expect(page.locator('#vocab-list')).toContainText('친구');
@@ -55,6 +59,10 @@ test('vocabulary distinguishes practiced, merely mentioned, confirmed mastery an
   await page.locator('#vocab-track').selectOption('Débutant 1');
   await expect(page.locator('.vocab-word')).toHaveCount(1);
   await expect(page.locator('#vocab-list')).toContainText('아침');
+  await page.locator('#vocab-filter').selectOption('reference');
+  await expect(page.locator('.vocab-word')).toHaveCount(2);
+  await expect(page.locator('#vocab-list')).toContainText('가게');
+  await expect(page.locator('#vocab-list')).toContainText('Glose source');
 });
 
 test('vocabulary search and authentication do not display private data without login',async({page})=>{
