@@ -20,11 +20,16 @@
 </section>
 <section id="vocab-training" class="vocab-training" aria-label="Atelier de vocabulaire quotidien">
   <div class="vocab-training-header">
-    <div><p class="notice">APPRENTISSAGE ACTIF</p><h2>Mon entraînement du jour</h2>
-      <p>Découvre jusqu'à trois mots utiles et révise ceux déjà travaillés. Écoute, reconnais et écris les mots à ton rythme.</p></div>
-    <button id="vocab-start" type="button" disabled>Commencer mon entraînement</button>
+    <div><p class="notice">RÉVISIONS PERSONNALISÉES</p><h2>Mes séances de vocabulaire</h2>
+      <p>Révise autant de fois que tu veux, sans ajouter de mots. Les difficultés, les aides et les rappels décident des priorités.</p></div>
   </div>
-  <p class="notice">Les résultats de cet atelier sont conservés dans Supabase, séparément des niveaux de maîtrise validés avec ton professeur.</p>
+  <div class="study-settings">
+    <label for="vocab-session-size">Mots par séance</label>
+    <select id="vocab-session-size"><option value="12" selected>12 mots · environ 24 questions</option><option value="16">16 mots · environ 32 questions</option><option value="20">20 mots · environ 40 questions</option></select>
+    <div class="study-mode-buttons"><button id="vocab-start" type="button" disabled>Réviser mon vocabulaire</button>
+    <button id="vocab-learn" type="button" disabled>Apprendre de nouveaux mots (leçon distincte)</button></div>
+  </div>
+  <p class="notice"><strong>Réviser = 0 mot nouveau</strong>, même après plusieurs séances consécutives. Les nouveaux mots (2 ou 3) ne s'ajoutent que lorsque tu choisis explicitement une nouvelle leçon de vocabulaire. Toutes les tentatives sont enregistrées dans Supabase séparément des niveaux confirmés par ton professeur.</p>
   <p id="vocab-study-status" role="status">Chargement des mots à réviser…</p>
   <div id="vocab-study-card" aria-live="polite"></div>
 </section>
