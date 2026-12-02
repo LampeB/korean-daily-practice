@@ -45,3 +45,13 @@ Le National Institute of Korean Language publie une liste de **5 965** mots (982
 Le King Sejong Institute propose des cours débutants 1 et 2 qui donnent un ordre d'apprentissage thématique. Source : https://www.iksi.or.kr/lms/main/curriculum.do
 
 Le stock initial de 32 propositions dans Supabase est une **sélection manuelle thématique**, PAS une importation ni une transcription certifiée des 982 mots. Ces propositions ne sont jamais étiquetées « enseignées » sans présentation et pratique documentées. On ajoute 2–3 nouveaux mots par leçon selon le programme. La progression ne mesure jamais l'appartenance à une liste comme une maîtrise. Les véritables valeurs pédagogiques restent privées dans Supabase.
+
+## Entraînement de vocabulaire (GitHub Issue #23)
+
+- La page `vocabulaire.html` affiche maintenant le catalogue NIKL **982 entrées niveau A** depuis `korean_nikl_lexicon`, avec filtre dédié, pagination et attribution officielle.
+- Le référentiel provient de `data/nikl_beginner_a.tsv` (source NIKL 2003, KOGL Type 1, adaptation technique décrite dans `data/README.md`). Ce fichier ne contient **pas** de traductions françaises fiables de toutes les entrées.
+- L'atelier `vocab-study.js` choisit jusqu'à **trois nouvelles entrées quotidiennes** dans la sélection de mots courants déjà traduits `korean_vocab_candidates`, puis des révisions arrivées à échéance.
+- Après découverte : reconnaissance du sens en français, choix audio d'un mot coréen (texte masqué, aide optionnelle), puis rappel écrit en hangeul. Chaque tentative est enregistrée dans `korean_vocab_study_attempts`.
+- Une fonction SQL interne calcule `korean_vocab_study_state`, avec révisions aux intervalles 1/3/7/14/30 jours selon les réussites **sur plusieurs journées**. Une aide ou une erreur ramène un rappel proche.
+- Il s'agit de **pratique autonome**, jamais d'un niveau certifié par professeur. Ces résultats ne modifient pas `korean_item_mastery`.
+- Les données personnelles restent protégées par RLS ; l'interface web peut enregistrer des tentatives uniquement pour le compte authentifié, mais **ne peut pas forger directement les compteurs de maîtrise**.
