@@ -89,3 +89,19 @@
   .study-responses label{flex-wrap:wrap}
   .study-responses label button{margin-left:auto}
 }
+
+
+/* Vocabulary review is explicit and can be repeated without a new-word lesson. */
+.study-settings{display:grid;gap:12px;max-width:680px;margin:12px 0}
+.study-settings>label{font-size:13px;font-weight:700;color:#315b4a}
+#vocab-session-size{display:block;width:100%;max-width:330px;border:1px solid #becfc1;border-radius:10px;padding:10px 12px;color:#23483b;background:white;font:inherit}
+.study-mode-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#vocab-learn{background:#fff;border-color:#bbd1bd;color:#226750;white-space:normal}
+#vocab-start{white-space:normal}
+#vocab-training .study-mode-buttons button{padding:10px 16px}
+#vocab-training .study-responses label{cursor:pointer}
+#vocab-training .study-responses input:disabled{opacity:.55}
+@media(max-width:600px){
+  .study-mode-buttons{display:grid;grid-template-columns:1fr}
+  .study-mode-buttons button{width:100%}
+}
