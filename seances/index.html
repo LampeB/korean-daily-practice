@@ -7,7 +7,7 @@ const session={"id":"M3-RAPPEL-2026-12-02","title":"Révisions espacées — mod
 const root=document.getElementById('questions');
 const key='coreen-reponses-'+session.id;
 let answers={};try{answers=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(answers))}catch{document.getElementById('status').textContent='Sauvegarde locale indisponible : télécharge tes réponses avant de fermer.'}}
+function save(){try{localStorage.setItem(key,JSON.stringify(answers))}catch{document.getElementById('status').textContent='Sauvegarde locale indisponible : télécharge tes réponses avant de fermer.'}window.dispatchEvent(new Event('answers-changed'))}
 if(!session.questions.length){root.textContent='Ton professeur doit préparer les exercices de cette séance.';document.getElementById('export').disabled=true}
 for(const [i,q] of session.questions.entries()){
  const section=document.createElement('section');const title=document.createElement('h2');title.textContent=(i+1)+'. '+q.prompt;section.append(title);
@@ -18,4 +18,4 @@ for(const [i,q] of session.questions.entries()){
  else{const input=document.createElement('textarea');input.setAttribute('aria-label','Réponse à la question '+(i+1));input.value=answers[q.id]||'';input.oninput=()=>{answers[q.id]=input.value;save()};section.append(input)}root.append(section)
 }
 document.getElementById('export').onclick=()=>{const lines=['# Réponses — '+session.title,'','Séance : '+session.id,''];for(const [i,q] of session.questions.entries()){const answer=answers[q.id];const options=q.audioChoices||q.choices;const text=answer===undefined||answer.trim()===''?'Non répondu':options?(options[Number(answer)]||'Réponse invalide'):answer;lines.push('## '+(i+1)+'. '+q.prompt,'','Réponse : '+text,'');if(options)lines.push('Choix proposés : '+options.join(' | '),'');if(q.audio)lines.push('Texte audio destiné au professeur : '+q.audio,'')};const blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='reponses-'+session.id+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-save.js"></script></body></html>
+</script><link rel="stylesheet" href="./style.css"><script src="./layout.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-save.js"></script></body></html>
