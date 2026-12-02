@@ -105,3 +105,5 @@
   .study-mode-buttons{display:grid;grid-template-columns:1fr}
   .study-mode-buttons button{width:100%}
 }
+
+.vocab-tag.learning{background:#fff0d9;color:#7a541c}
