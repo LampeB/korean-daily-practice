@@ -14,10 +14,21 @@
 
 <section class="vocab-intro">
 <h2>Construire un vocabulaire utile</h2>
-<p>L'Institut national de la langue coréenne référence <strong>982 mots au premier niveau</strong> de sa liste d'apprentissage (2003). Ce niveau n'est pas une équivalence officielle A1/A2. Le catalogue complet n'est pas importé ici : la réserve actuelle est une <strong>sélection pédagogique initiale</strong>, organisée suivant les thèmes des cours débutants Sejong.</p>
+<p>L'Institut national de la langue coréenne référence <strong>982 mots au premier niveau</strong> de sa liste d'apprentissage (2003). Ce niveau n'est pas une équivalence officielle A1/A2. Le <strong>référentiel officiel des 982 entrées du niveau A est importé</strong>, en complément d'une sélection pédagogique traduite en français et organisée selon les thèmes de la vie quotidienne. Certaines entrées ont la même graphie mais des sens ou catégories grammaticales différents.</p>
 <p class="vocab-sources">Références : <a href="https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=71" target="_blank" rel="noopener noreferrer">Liste officielle NIKL</a> · <a href="https://www.iksi.or.kr/lms/main/curriculum.do" target="_blank" rel="noopener noreferrer">Programme Sejong débutant</a>.</p>
-<p><strong>Règle :</strong> les mots proposés ne seront utilisés dans les évaluations qu'après leur enseignement et une pratique suffisante.</p>
+<p><strong>Règle :</strong> le référentiel officiel présente les formes coréennes et leurs indications d’origine ; toutes les traductions françaises ne sont pas encore vérifiées. Seuls les mots disposant d’une traduction française validée entrent dans l’entraînement. Les mots proposés ne deviennent pas acquis simplement parce qu’ils sont affichés.</p>
 </section>
+<section id="vocab-training" class="vocab-training" aria-label="Atelier de vocabulaire quotidien">
+  <div class="vocab-training-header">
+    <div><p class="notice">APPRENTISSAGE ACTIF</p><h2>Mon entraînement du jour</h2>
+      <p>Découvre jusqu'à trois mots utiles et révise ceux déjà travaillés. Écoute, reconnais et écris les mots à ton rythme.</p></div>
+    <button id="vocab-start" type="button" disabled>Commencer mon entraînement</button>
+  </div>
+  <p class="notice">Les résultats de cet atelier sont conservés dans Supabase, séparément des niveaux de maîtrise validés avec ton professeur.</p>
+  <p id="vocab-study-status" role="status">Chargement des mots à réviser…</p>
+  <div id="vocab-study-card" aria-live="polite"></div>
+</section>
+
 <section class="vocab-browser" aria-label="Catalogue de vocabulaire">
 <div id="vocab-summary" class="vocab-summary" aria-live="polite"></div>
 <div class="vocab-filters">
@@ -30,7 +41,8 @@
 <option value="practiced">Déjà pratiqués</option>
 <option value="introduced">Présentés / introduits</option>
 <option value="uncertain">Rencontrés ou à confirmer</option>
-<option value="candidates">À découvrir (futures leçons)</option>
+<option value="candidates">À découvrir (sélection quotidienne)</option>
+<option value="reference">Liste officielle NIKL — 982 entrées</option>
 </select>
 <label for="vocab-track">Objectif</label>
 <select id="vocab-track"><option value="all">Toutes les étapes</option><option value="Débutant 1">Débutant 1 — proposé</option><option value="Débutant 2">Débutant 2 — proposé</option></select>
@@ -44,4 +56,5 @@
 <script src="./supabase-config.js"></script>
 <script src="./portal-auth.js"></script>
 <script src="./vocabulaire.js"></script>
+<script src="./vocab-study.js"></script>
 </body></html>

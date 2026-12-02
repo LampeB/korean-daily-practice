@@ -55,3 +55,37 @@
   .vocab-filters label:nth-of-type(n),.vocab-filters input,.vocab-filters select:nth-of-type(n){grid-column:1;grid-row:auto}
   .vocab-list{grid-template-columns:1fr}
 }
+
+/* Vocabulary self-study runs only on /vocabulaire.html. */
+.vocab-training{background:#fff;border:1px solid #dfe9df;border-radius:16px;padding:22px;margin:14px 0 18px;box-shadow:0 6px 20px #24463508}
+.vocab-training-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.vocab-training-header h2{margin:0 0 8px}
+.vocab-training-header p{margin:5px 0 10px}
+.vocab-training-header .notice{font-size:11px;font-weight:750;letter-spacing:.12em;color:#567c69}
+#vocab-start{background:#276e5d;color:#fff;border-color:#276e5d;white-space:nowrap;align-self:center}
+#vocab-study-status{font-size:13px;color:#527667;margin:12px 0}
+.study-card{border:1px solid #dae7d8;border-radius:14px;padding:20px;margin-top:12px;background:#f8fbf6}
+.study-kicker{font-size:12px;color:#648573;text-transform:uppercase;letter-spacing:.08em;font-weight:750}
+.study-korean{font-size:clamp(28px,6vw,42px);line-height:1.3;letter-spacing:.03em;margin:8px 0}
+.study-meaning{font-size:20px;font-weight:650;margin:8px 0 18px}
+.study-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.study-actions button:last-child,.study-card>button{background:#276e5d;color:#fff;border-color:#276e5d}
+.study-card h3{margin:10px 0}
+.study-responses{display:grid;gap:10px;margin:14px 0}
+.study-responses label{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #e0e9df;border-radius:10px;background:#fff;cursor:pointer}
+.study-responses label:has(input:checked){background:#e5f4e9;border-color:#83b79b}
+.study-responses label button{margin-left:auto;font-size:13px}
+.study-responses input[type=text]{min-width:0;width:100%;padding:11px;border:1px solid #b7c9bc;border-radius:9px}
+.study-feedback{font-size:13px;font-weight:600;min-height:1.2em;margin:12px 0}
+.study-hint{font-size:13px;color:#5a795f;font-weight:600}
+.study-written{font-family:inherit;color:#456a50;font-size:14px}
+.study-score{font-size:19px;font-weight:750}
+.vocab-tag.reference{background:#e8eefc;color:#354b87}
+@media(max-width:600px){
+  .vocab-training{padding:15px}
+  .vocab-training-header{display:block}
+  #vocab-start{margin-top:7px;white-space:normal;width:100%}
+  .study-card{padding:14px}
+  .study-responses label{flex-wrap:wrap}
+  .study-responses label button{margin-left:auto}
+}
