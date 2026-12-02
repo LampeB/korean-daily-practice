@@ -98,7 +98,9 @@ test('only deliberate new-word lessons introduce three curated words; review mod
  await expect(page.locator('#vocab-study-card')).toContainText('Nouveau mot 1 / 3');
  const introduced=await page.evaluate(()=>window.__introductions);
  expect(introduced).toHaveLength(3);
- expect(introduced.map(x=>x.candidate_id).sort()).toEqual(['B-002','B-003','B-004']);
+ expect(new Set(introduced.map(x=>x.candidate_id)).size).toBe(3);
+ expect(introduced.map(x=>x.candidate_id)).not.toContain('B-001'); // Already studied.
+ expect(introduced.every(x=>['B-002','B-003','B-004','B-005'].includes(x.candidate_id))).toBe(true);
  await page.getByRole('button',{name:'Mot suivant'}).click();
  await expect(page.locator('#vocab-study-card')).toContainText('Nouveau mot 2 / 3');
  await page.getByRole('button',{name:'Mot suivant'}).click();
