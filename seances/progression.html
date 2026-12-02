@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progression — Coréen au quotidien</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<section id="auth-gate" class="portal-login">
+<p class="notice">한국어 · CORÉEN AU QUOTIDIEN</p>
+<h1>Connecte-toi</h1><p>Ton espace personnel de coréen est réservé à ton compte.</p>
+<form id="auth-form"><label for="save-email">Adresse e-mail</label><input id="save-email" type="email" autocomplete="email" required><label for="save-password">Mot de passe</label><input id="save-password" type="password" autocomplete="current-password" required><p><button id="password-login" type="submit">Se connecter</button></p></form>
+<p id="auth-status" role="status">Vérification de ta connexion…</p>
+<p><a href="./">Retour aux exercices</a></p>
+</section>
+<div id="app-content" hidden>
+<nav class="site-nav" aria-label="Navigation principale"><a href="./">Exercices</a><a href="./progression.html" aria-current="page">Progression</a><a href="./vocabulaire.html">Vocabulaire</a><button id="portal-signout" type="button">Déconnexion</button></nav>
+<header class="portal-heading"><p class="notice">APPRENTISSAGE DU CORÉEN</p><h1>Ma progression</h1><p class="notice">Leçons, compétences et révisions sont suivies séparément des exercices. Les anciennes mentions n'accordent aucun score.</p></header>
+<div id="pedagogy-mount"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./portal-auth.js"></script>
+<script src="./progression.js"></script>
+</body></html>
