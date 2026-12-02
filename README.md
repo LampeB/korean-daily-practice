@@ -75,3 +75,26 @@ Le dépôt GitHub restera privé. Les fichiers statiques de Firebase Hosting ser
 - Exercices supplémentaires, devoirs hebdomadaires, répartition de notions sur les modules 4–6.
 - Révision espacée au niveau **notion**, et non seulement au niveau **série**, plus historique des erreurs/typos/aides.
 - Fichiers audio TTS pré-générés ou voix serveur pour un débit homogène sur les appareils.
+
+## Fonctionnalités V1 ajoutées
+
+- Suivi par notion : tentatives, réussites, erreurs, dernière pratique et prochaine révision. Une réponse correcte une seule fois programme encore un rappel le lendemain.
+- Correction déterministe : réponse correcte, variante explicite, erreur grammaticale, vocabulaire, orthographe, faute de frappe explicite, aide utilisée ou réponse à vérifier. Aucune similarité approximative ne valide une réponse libre.
+- Écoute à choix multiples : une consigne française et quatre boutons audio coréens; les transcriptions des options ne sont révélées qu’après correction. Les distracteurs portent sur une nuance grammaticale proche.
+- Écrans Progression, Révisions et Historique, avec reprise des brouillons enregistrés dans le navigateur.
+
+## Tests et CI
+
+```sh
+npm install
+npm test
+npm run test:e2e
+```
+
+Les tests E2E Playwright simulent la synthèse vocale afin de rester fiables sans voix coréenne installée. La CI `.github/workflows/ci.yml` exécute ces vérifications sur chaque push et pull request.
+
+## Limites connues
+
+- La voix coréenne réelle doit être vérifiée sur chaque appareil : le navigateur informe l’utilisateur lorsqu’aucune voix `ko-KR` n’est détectée, mais la qualité et les restrictions de lecture mobile dépendent de l’OS et du navigateur.
+- Sans configuration Firebase, les données restent localement dans le navigateur. Firebase Auth et Firestore doivent être configurés et les règles déployées avant toute synchronisation multi-appareils.
+- Le registre Google Sheets n’est pas lu depuis le navigateur; l’intégration devra passer par un service autorisé côté serveur.

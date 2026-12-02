@@ -5,3 +5,5 @@ node_modules/
 .env
 .env.*
 serviceAccount*.json
+test-results/
+playwright-report/

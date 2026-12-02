@@ -6,10 +6,12 @@
   "scripts": {
     "start": "npx http-server ./public -p 4173 -c-1",
     "test": "node --test ./tests/*.test.mjs",
+    "test:e2e": "playwright test",
     "deploy": "firebase deploy --only hosting,firestore"
   },
   "devDependencies": {
     "firebase-tools": "^14.0.0",
-    "http-server": "^14.1.1"
+    "http-server": "^14.1.1",
+    "@playwright/test": "^1.55.0"
   }
 }
