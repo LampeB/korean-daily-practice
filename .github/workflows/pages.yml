@@ -1,4 +1,5 @@
 name: Publish exercise page
+# Each published sheet remains public; personal answer exports belong in the private repository.
 on:
   push:
     branches: [main]
