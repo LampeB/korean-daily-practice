@@ -6,7 +6,7 @@ Avant de rédiger les exercices, consulter le registre pédagogique : https://do
 
 Pour chaque question, utiliser un identifiant unique, `prompt`, et au choix `choices` (tableau de réponses), `audioChoices` (tableau de phrases coréennes à écouter, masquées à l'écran) ou une réponse libre. `passage` ajoute un texte visible ; `audio` ajoute un texte coréen prononcé mais masqué à l'écran. Ne jamais inclure les réponses correctes dans la feuille. Tester chaque fichier HTML et son export avant de le publier.
 
-L'élève ouvre la page et clique sur « Enregistrer mes réponses ». Il peut créer son compte avec l'adresse e-mail autorisée et un mot de passe, puis confirmer l'adresse une seule fois. La connexion avec ce compte est mémorisée dans le navigateur ; le bouton enregistre ensuite directement dans Supabase. Ne jamais publier de réponses personnelles dans ce dépôt public. L'export Markdown reste un secours. Les brouillons non enregistrés restent locaux à l'appareil.
+L'élève se connecte dès l'ouverture de la page, avec l'adresse e-mail autorisée et son mot de passe. À la première création de compte, il confirme l'adresse par e-mail. La connexion est mémorisée dans le navigateur ; « Enregistrer mes réponses » envoie directement les réponses dans Supabase. L'historique affiche les séances sauvegardées et le nombre de réponses envoyées, sans attribuer de note. Ne jamais publier de réponses personnelles dans ce dépôt public. L'export Markdown reste un secours. Les brouillons non enregistrés restent locaux à l'appareil. Conserver `auth-gate` et `app-content` dans chaque nouvelle séance, ainsi que `supabase-save.js`.
 
 ## Lire les réponses comme professeur
 

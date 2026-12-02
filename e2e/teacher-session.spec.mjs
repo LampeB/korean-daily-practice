@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {mockSignedIn} from './fixtures.mjs';
+test.beforeEach(async({page})=>mockSignedIn(page));
 test('une séance autonome exporte les réponses pour le professeur',async({page})=>{
   const source=await readFile(new URL('../seances/modele.html',import.meta.url),'utf8');
   const html=source.replace("id:'MODELE-A-REMPLACER',title:'Séance à préparer',questions:[]","id:'test',title:'Test',questions:[{id:'q1',prompt:'Question de test'},{id:'q2',prompt:'Choix de test',choices:['Premier','Deuxième']}]");

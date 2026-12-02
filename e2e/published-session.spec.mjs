@@ -1,5 +1,7 @@
 import {test, expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {mockSignedIn} from './fixtures.mjs';
+test.beforeEach(async ({page}) => mockSignedIn(page));
 
 test('la séance publiée présente 20 questions et exporte les réponses', async ({page}) => {
   const html = await readFile(new URL('../seances/index.html', import.meta.url), 'utf8');
