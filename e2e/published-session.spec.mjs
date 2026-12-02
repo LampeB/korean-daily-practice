@@ -9,6 +9,7 @@ test('la séance publiée présente 20 questions et exporte les réponses', asyn
   expect(html).not.toContain('MODELE-A-REMPLACER');
   await page.goto('/');
   await page.setContent(html);
+  await page.locator('#questions details').evaluateAll(groups => groups.forEach(group => {group.open=true}));
   await expect(page.locator('main#questions section')).toHaveCount(20);
   await expect(page.getByRole('button', {name: 'Écouter option A'})).toHaveCount(4);
   await expect(page.getByRole('button', {name: 'Écouter / réécouter'})).toHaveCount(4);

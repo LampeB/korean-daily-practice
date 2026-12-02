@@ -3,7 +3,7 @@ name: Publish exercise page
 on:
   push:
     branches: [main]
-    paths: ['seances/index.html', 'seances/supabase-save.js', '.github/workflows/pages.yml']
+    paths: ['seances/index.html', 'seances/supabase-save.js', 'seances/layout.js', 'seances/style.css', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,10 +22,10 @@ jobs:
         run: |
           git fetch origin gh-pages
           git worktree add ../published -b pages-deploy origin/gh-pages
-          cp seances/index.html seances/supabase-save.js ../published/
+          cp seances/index.html seances/supabase-save.js seances/layout.js seances/style.css ../published/
           git -C ../published config user.name 'github-actions[bot]'
           git -C ../published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C ../published add index.html supabase-save.js
+          git -C ../published add index.html supabase-save.js layout.js style.css
           if ! git -C ../published diff --cached --quiet; then
             git -C ../published commit -m 'Publier la séance active'
             git -C ../published push origin HEAD:gh-pages
