@@ -6,24 +6,28 @@ on:
     paths: ['seances/index.html', 'seances/supabase-save.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp seances/index.html seances/supabase-save.js _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publier la séance active sur la branche Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin gh-pages
+          git worktree add ../published -b pages-deploy origin/gh-pages
+          cp seances/index.html seances/supabase-save.js ../published/
+          git -C ../published config user.name 'github-actions[bot]'
+          git -C ../published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C ../published add index.html supabase-save.js
+          if ! git -C ../published diff --cached --quiet; then
+            git -C ../published commit -m 'Publier la séance active'
+            git -C ../published push origin HEAD:gh-pages
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/pages/builds" -X POST
