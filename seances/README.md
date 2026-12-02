@@ -19,3 +19,12 @@ npx --yes supabase db query --remote=htqmtnapjmivmrjiasyj --read-only "select se
 Les résultats sont privés : ne les republie pas dans ce dépôt. Si le CLI n'est pas authentifié, demander au propriétaire d'exécuter `npx supabase login` ; ne jamais demander ni enregistrer de clé de service ou mot de passe dans le dépôt. La table est protégée par des règles RLS côté serveur.
 
 Le modèle est volontairement vide. Aucune séance pédagogique ne doit être considérée prête sans validation contre le registre et test de son contenu.
+
+
+## Progression dans Supabase
+
+Le site affiche une section de suivi pédagogique après connexion, chargée depuis les tables `korean_learning_items`, `korean_lesson_progress`, `korean_item_mastery`, `korean_review_plan` et `korean_corrections` via `progression.js`.
+
+La progression importée conserve les statuts historiques sans présumer une maîtrise. Les anciennes preuves non vérifiées et mentions seules n'accordent aucun niveau. L'enregistrement de la réponse brute reste séparé de la correction par le professeur : le déclencheur SQL n'actualise le niveau et les rappels qu'après insertion d'une correction explicitement classée dans `korean_corrections`.
+
+Les tables sont protégées par RLS ; l'utilisateur connecté peut les lire, pas les modifier depuis le site. Le professeur utilise le connecteur Supabase avec un accès autorisé pour corriger. Ne publier ni réponses personnelles ni exports du registre dans ce dépôt public.
