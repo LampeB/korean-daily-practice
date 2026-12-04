@@ -9,14 +9,13 @@ const buttons=String.raw`<!doctype html><html lang="fr"><body>
 async function init(page, options={}){
   const code=await readFile(file,'utf8');
   await page.route('**/audio-player.js',r=>r.fulfill({body:code,contentType:'application/javascript'}));
-  await page.goto('/');
   await page.addInitScript({content:'window.__calls=[];'});
   if(options.audio){
     await page.addInitScript({content: `
       window.KoreanAudioManifest={'물':'audio/fake-valid.mp3'};
       window.Audio=class {
         constructor(src){this.src=src}
-        play(){window.__calls.push({via:'mp3',src:this.src});this.onplaying?.();return Promise.resolve()}
+        play(){window.__calls.push({via:'mp3',src:this.src});queueMicrotask(()=>this.onplaying?.());return Promise.resolve()}
         pause(){}
         removeAttribute(){}
         load(){}
@@ -43,6 +42,7 @@ async function init(page, options={}){
       constructor(text){this.text=text}
     };
   `});
+  await page.goto('/');
   await page.setContent(buttons,{waitUntil:'load'});
 }
 
