@@ -3,7 +3,7 @@ name: Publish exercise page
 on:
   push:
     branches: [main]
-    paths: ['seances/index.html', 'seances/supabase-save.js', 'seances/layout.js', 'seances/style.css', 'seances/progression.js', 'seances/progression.html', 'seances/vocabulaire.html', 'seances/vocabulaire.js', 'seances/vocab-study.js', 'seances/audio-player.js', 'seances/audio-texts.json', 'scripts/generate_korean_audio.py', 'seances/portal-auth.js', 'seances/supabase-config.js', '.github/workflows/pages.yml']
+    paths: ['seances/index.html', 'seances/supabase-save.js', 'seances/layout.js', 'seances/style.css', 'seances/progression.js', 'seances/progression.html', 'seances/vocabulaire.html', 'seances/vocabulaire.js', 'seances/vocab-study.js', 'seances/audio-player.js', 'seances/audio-manifest.js', 'seances/audio-texts.json', 'scripts/generate_korean_audio.py', 'seances/portal-auth.js', 'seances/supabase-config.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
         run: |
           git fetch origin gh-pages
           git worktree add ../published -b pages-deploy origin/gh-pages
-          cp seances/index.html seances/supabase-save.js seances/layout.js seances/style.css seances/progression.js seances/vocabulaire.js seances/vocab-study.js seances/audio-player.js seances/portal-auth.js seances/supabase-config.js seances/progression.html seances/vocabulaire.html ../published/
+          cp seances/index.html seances/supabase-save.js seances/layout.js seances/style.css seances/progression.js seances/vocabulaire.js seances/vocab-study.js seances/audio-player.js seances/audio-manifest.js seances/portal-auth.js seances/supabase-config.js seances/progression.html seances/vocabulaire.html ../published/
           python scripts/generate_korean_audio.py --input seances/audio-texts.json --site ../published
           git -C ../published config user.name 'github-actions[bot]'
           git -C ../published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
