@@ -33,14 +33,15 @@ async function init(page, options={}){
     `});
   }
   await page.addInitScript({content: `
-    window.speechSynthesis={
+    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
       getVoices:()=>[],
       cancel:()=>{},
       speak:u=>{window.__calls.push({via:'browser',text:u.text,lang:u.lang});u.onstart?.()}
-    };
-    window.SpeechSynthesisUtterance=class{
-      constructor(text){this.text=text}
-    };
+    }});
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{
+      configurable:true,
+      value:class{constructor(text){this.text=text}}
+    });
   `});
   await page.goto('/');
   await page.setContent(buttons,{waitUntil:'load'});
