@@ -66,3 +66,14 @@ Le stock initial de 32 propositions dans Supabase est une **sélection manuelle 
 - Un mot du catalogue NIKL sans traduction française vérifiée n'est jamais ajouté aux exercices simplement parce qu'il existe dans le référentiel.
 - Les tables Supabase `korean_vocab_study_attempts` et `korean_vocab_study_state` incluent désormais `source_type='registry'`. Les lots nouveaux sont suivis par `korean_vocab_introductions` (RLS propriétaire).
 - La note de maîtrise du professeur dans `korean_item_mastery` ne change pas automatiquement au fil des séances auto-corrigées.
+
+## Audio coréen fiable sur navigateur et Android
+
+La synthèse vocale locale Web Speech dépend des voix installées sur l'appareil et `getVoices()` peut être vide au chargement ; elle ne doit pas être le seul moteur.
+
+- `audio-texts.json` référence seulement des **textes pédagogiques coréens publics**, sans réponse personnelle ni progression.
+- GitHub Actions génère en amont des MP3 coréens via `edge-tts==7.4.2`, avec `gTTS==2.5.4` en secours, les publie dans `audio/` sur `gh-pages`, et construit `audio-manifest.js`. Les fichiers sont vérifiés pendant le build ; le déploiement échoue si une piste manque.
+- `audio-player.js` joue les MP3 du site **directement au clic**, indépendamment des voix système, et se replie sur `speechSynthesis` avec `lang='ko-KR'` seulement si l'audio réseau manque.
+- `vocabulaire.html` comporte « Tester le son coréen », sans noter le résultat ni dévoiler les choix masqués des exercices.
+- Toute nouvelle séance doit ajouter ses phrases audio uniques à `seances/audio-texts.json`, puis déclencher la publication. Sinon le navigateur utilisera le mode de secours.
+- Le test E2E valide lecture MP3, absence de voix système, erreur réseau et respect du texte masqué. **L'audition physique sur l'appareil de l'élève** doit encore être confirmée par l'élève.
