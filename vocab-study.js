@@ -131,22 +131,9 @@
     }
   }
   function speak(ko){
-    const engine=window.speechSynthesis;
-    if(!engine||!window.SpeechSynthesisUtterance){
-      status.textContent='Synthèse vocale indisponible sur cet appareil.';
-      return false;
-    }
-    const voice=engine.getVoices().find(v=>/^ko([-_]|$)/i.test(v.lang));
-    if(!voice){
-      status.textContent='Aucune voix coréenne détectée. Utilise « Afficher les choix écrits » (compté avec aide).';
-      return false;
-    }
-    engine.cancel();
-    const utterance=new SpeechSynthesisUtterance(ko);
-    utterance.lang='ko-KR';utterance.voice=voice;utterance.rate=.85;
-    engine.speak(utterance);
-    return true;
+    return window.KoreanAudio?.play(ko,status) ?? false;
   }
+  document.getElementById('vocab-audio-test')?.addEventListener('click',()=>speak('물'));
   function distractors(item,field) {
     const available=[...selected,...reviewPool()];
     const options=[item];
