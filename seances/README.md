@@ -80,11 +80,9 @@ La synthèse vocale locale Web Speech dépend des voix installées sur l'apparei
 
 ## Tuteur IA (Claude)
 
-`tuteur.html` + `tuteur.js` ajoutent un tuteur personnel branché sur Claude :
+Le tuteur est une page claude.ai (artifact « Tuteur de coréen ») qui utilise l'abonnement Claude de l'élève, sans clé API. Elle lit la progression et enregistre ses résultats dans cette base via le connecteur Supabase de l'élève.
 
-- **Exercices adaptés** : Claude crée une série (QCM, écriture, écoute) à partir des leçons, du vocabulaire, du plan de révision et des erreurs récentes de l'élève. Les QCM et l'écoute sont corrigés directement ; les réponses écrites sont corrigées par Claude (juste / presque / incorrect, avec explication).
-- **Chat** : conversation avec Claude, qui connaît le même profil. Le bouton « Demander à Claude » d'un exercice ouvre le chat avec son contexte. L'historique est conservé par conversation.
+- **Exercices adaptés** : Claude crée une série (QCM, écriture, écoute) à partir des leçons, du vocabulaire, du plan de révision et des erreurs récentes. QCM et écoute sont corrigés dans la page ; les réponses écrites sont corrigées par Claude (juste / presque / incorrect, avec explication).
+- **Chat** : conversation avec Claude, qui connaît le même profil.
 
-Tout passe par la fonction Edge `supabase/functions/korean-tutor` (JWT vérifié). La clé `ANTHROPIC_API_KEY` est un secret Supabase et n'apparaît jamais dans le site. Options : `TUTOR_MODEL` (défaut `claude-opus-5-5`) et `TUTOR_DAILY_LIMIT` (défaut 300 appels par 24 h). Seuls les comptes qui ont un parcours importé (`korean_lesson_progress`) peuvent l'utiliser.
-
-Tables (migration `20261218010000_ai_tutor.sql`) : `korean_tutor_messages`, `korean_tutor_sets` (séries avec réponses attendues, jamais lisibles depuis le site) et `korean_tutor_attempts`. Ces résultats sont de la **pratique autonome** : ils nourrissent le tuteur mais ne modifient jamais `korean_item_mastery`.
+Tables (migration `20261218010000_ai_tutor.sql`) : `korean_tutor_messages`, `korean_tutor_sets` et `korean_tutor_attempts`. Ces résultats sont de la **pratique autonome** : ils nourrissent le tuteur mais ne modifient jamais `korean_item_mastery`.
