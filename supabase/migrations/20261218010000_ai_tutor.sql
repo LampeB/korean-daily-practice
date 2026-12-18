@@ -1,7 +1,7 @@
 -- Tuteur IA : conversations avec Claude, séries d'exercices générées et tentatives corrigées.
--- Toutes les écritures passent par la fonction Edge `korean-tutor` (service role) après
--- vérification du JWT. L'élève lit son propre historique ; il ne lit jamais les séries
--- (elles contiennent les réponses attendues).
+-- Les écritures passent par la page claude.ai « Tuteur de coréen » via le connecteur
+-- Supabase du propriétaire (rôle privilégié). Depuis le site public, l'élève ne peut que
+-- lire son propre historique ; les séries (avec réponses attendues) ne sont pas exposées.
 -- Ces résultats sont de la pratique autonome : ils ne modifient pas korean_item_mastery.
 
 create table if not exists public.korean_tutor_messages (
