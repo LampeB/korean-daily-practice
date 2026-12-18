@@ -77,3 +77,14 @@ La synthèse vocale locale Web Speech dépend des voix installées sur l'apparei
 - `vocabulaire.html` comporte « Tester le son coréen », sans noter le résultat ni dévoiler les choix masqués des exercices.
 - Toute nouvelle séance doit ajouter ses phrases audio uniques à `seances/audio-texts.json`, puis déclencher la publication. Sinon le navigateur utilisera le mode de secours.
 - Le test E2E valide lecture MP3, absence de voix système, erreur réseau et respect du texte masqué. **L'audition physique sur l'appareil de l'élève** doit encore être confirmée par l'élève.
+
+## Tuteur IA (Claude)
+
+`tuteur.html` + `tuteur.js` ajoutent un tuteur personnel branché sur Claude :
+
+- **Exercices adaptés** : Claude crée une série (QCM, écriture, écoute) à partir des leçons, du vocabulaire, du plan de révision et des erreurs récentes de l'élève. Les QCM et l'écoute sont corrigés directement ; les réponses écrites sont corrigées par Claude (juste / presque / incorrect, avec explication).
+- **Chat** : conversation avec Claude, qui connaît le même profil. Le bouton « Demander à Claude » d'un exercice ouvre le chat avec son contexte. L'historique est conservé par conversation.
+
+Tout passe par la fonction Edge `supabase/functions/korean-tutor` (JWT vérifié). La clé `ANTHROPIC_API_KEY` est un secret Supabase et n'apparaît jamais dans le site. Options : `TUTOR_MODEL` (défaut `claude-opus-5-5`) et `TUTOR_DAILY_LIMIT` (défaut 300 appels par 24 h). Seuls les comptes qui ont un parcours importé (`korean_lesson_progress`) peuvent l'utiliser.
+
+Tables (migration `20261218010000_ai_tutor.sql`) : `korean_tutor_messages`, `korean_tutor_sets` (séries avec réponses attendues, jamais lisibles depuis le site) et `korean_tutor_attempts`. Ces résultats sont de la **pratique autonome** : ils nourrissent le tuteur mais ne modifient jamais `korean_item_mastery`.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tuteur — Coréen au quotidien</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./tuteur.css"></head>
+<body>
+<section id="auth-gate" class="portal-login">
+<p class="notice">한국어 · CORÉEN AU QUOTIDIEN</p>
+<h1>Connecte-toi</h1><p>Ton espace personnel de coréen est réservé à ton compte.</p>
+<form id="auth-form"><label for="save-email">Adresse e-mail</label><input id="save-email" type="email" autocomplete="email" required><label for="save-password">Mot de passe</label><input id="save-password" type="password" autocomplete="current-password" required><p><button id="password-login" type="submit">Se connecter</button></p></form>
+<p id="auth-status" role="status">Vérification de ta connexion…</p>
+<p><a href="./">Retour aux exercices</a></p>
+</section>
+<div id="app-content" hidden>
+<nav class="site-nav" aria-label="Navigation principale"><a href="./">Exercices</a><a href="./tuteur.html" aria-current="page">Tuteur</a><a href="./progression.html">Progression</a><a href="./vocabulaire.html">Vocabulaire</a><button id="portal-signout" type="button">Déconnexion</button></nav>
+<header class="portal-heading"><p class="notice">TUTEUR IA · CLAUDE</p><h1>Mon tuteur de coréen</h1><p class="notice">Claude connaît tes leçons, ton vocabulaire et tes erreurs récentes. Il prépare des exercices adaptés, les corrige et répond à tes questions.</p></header>
+
+<div class="tutor-tabs" role="tablist">
+<button type="button" role="tab" id="tab-ex" aria-selected="true" aria-controls="panel-ex">Exercices adaptés</button>
+<button type="button" role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chat">Discuter avec Claude</button>
+</div>
+
+<section id="panel-ex" role="tabpanel" aria-labelledby="tab-ex">
+<form id="gen-form" class="tutor-card">
+<label for="gen-focus">Sur quoi veux-tu travailler ?</label>
+<select id="gen-focus">
+<option value="auto">Laisse Claude choisir (révisions et erreurs)</option>
+<option value="erreurs">Mes erreurs fréquentes</option>
+<option value="vocabulaire">Mon vocabulaire</option>
+<option value="ecoute">Compréhension orale</option>
+<option value="libre">Un thème précis…</option>
+</select>
+<input id="gen-theme" type="text" placeholder="Ex. : les particules 에 et 에서, commander au café…" hidden maxlength="300">
+<label for="gen-count">Nombre d'exercices</label>
+<select id="gen-count"><option>4</option><option selected>6</option><option>8</option><option>10</option></select>
+<p><button id="gen-button" type="submit" class="primary">Créer ma série</button></p>
+<p id="gen-status" role="status" class="notice"></p>
+</form>
+<div id="exercise-list"></div>
+</section>
+
+<section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+<div class="tutor-card chat-card">
+<div class="chat-toolbar"><span class="notice">Pose une question, demande une explication ou entraîne-toi à converser.</span><button id="chat-reset" type="button">Nouvelle conversation</button></div>
+<div id="chat-log" aria-live="polite"></div>
+<form id="chat-form">
+<label for="chat-input" class="visually-hidden">Ton message</label>
+<textarea id="chat-input" rows="3" placeholder="Ex. : Quelle est la différence entre 에 et 에서 ?" maxlength="6000"></textarea>
+<p><button id="chat-send" type="submit" class="primary">Envoyer</button> <span id="chat-status" role="status" class="notice"></span></p>
+</form>
+</div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./portal-auth.js"></script>
+<script src="./audio-manifest.js"></script>
+<script src="./audio-player.js"></script>
+<script src="./tuteur.js"></script>
+</body></html>
