@@ -86,3 +86,5 @@ Le tuteur est une page claude.ai (artifact « Tuteur de coréen ») qui utilise 
 - **Chat** : conversation avec Claude, qui connaît le même profil.
 
 Tables (migration `20261218010000_ai_tutor.sql`) : `korean_tutor_messages`, `korean_tutor_sets` et `korean_tutor_attempts`. Ces résultats sont de la **pratique autonome** : ils nourrissent le tuteur mais ne modifient jamais `korean_item_mastery`.
+
+Mots nouveaux (migration `20261220160000_tutor_new_words.sql`) : à chaque série, le tuteur peut proposer 2 ou 3 mots de `korean_nikl_lexicon` (liste officielle NIKL, par fréquence) avec une traduction française proposée par Claude. Ils sont notés dans `korean_tutor_new_words` pour ne pas être reproposés.
