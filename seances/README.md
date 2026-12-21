@@ -77,3 +77,16 @@ La synthèse vocale locale Web Speech dépend des voix installées sur l'apparei
 - `vocabulaire.html` comporte « Tester le son coréen », sans noter le résultat ni dévoiler les choix masqués des exercices.
 - Toute nouvelle séance doit ajouter ses phrases audio uniques à `seances/audio-texts.json`, puis déclencher la publication. Sinon le navigateur utilisera le mode de secours.
 - Le test E2E valide lecture MP3, absence de voix système, erreur réseau et respect du texte masqué. **L'audition physique sur l'appareil de l'élève** doit encore être confirmée par l'élève.
+
+## Tuteur IA (Claude)
+
+Le tuteur est une page claude.ai (artifact « Tuteur de coréen ») qui utilise l'abonnement Claude de l'élève, sans clé API. Elle lit la progression et enregistre ses résultats dans cette base via le connecteur Supabase de l'élève.
+
+- **Exercices adaptés** : Claude crée une série (QCM, écriture, écoute) à partir des leçons, du vocabulaire, du plan de révision et des erreurs récentes. QCM et écoute sont corrigés dans la page ; les réponses écrites sont corrigées par Claude (juste / presque / incorrect, avec explication).
+- **Chat** : conversation avec Claude, qui connaît le même profil.
+
+Tables (migration `20261218010000_ai_tutor.sql`) : `korean_tutor_messages`, `korean_tutor_sets` et `korean_tutor_attempts`. Ces résultats sont de la **pratique autonome** : ils nourrissent le tuteur mais ne modifient jamais `korean_item_mastery`.
+
+Mots nouveaux (migration `20261220160000_tutor_new_words.sql`) : à chaque série, le tuteur peut proposer 2 ou 3 mots de `korean_nikl_lexicon` (liste officielle NIKL, par fréquence) avec une traduction française proposée par Claude. Ils sont notés dans `korean_tutor_new_words` pour ne pas être reproposés.
+
+Parcours (migration `20261221130000_sejong_curriculum.sql`) : `korean_curriculum` décrit les livres 세종한국어 1 à 4 (A1-A2), leçon par leçon, avec leurs notions de grammaire. Une notion déjà vue est reliée à `korean_learning_items` (champ `item`) : une leçon dont toutes les notions sont vues apparaît validée. Le tuteur enregistre le vocabulaire présenté et le meilleur score de chaque leçon dans `korean_tutor_lesson_progress` (validée à 80 %). Livres 3 et 4 : sommaires officiels ; livres 1 et 2 : thèmes officiels, grammaire reconstituée.
