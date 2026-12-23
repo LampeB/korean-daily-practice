@@ -1,0 +1,70 @@
+// Remplace, hors de claude.ai, les trois capacités que la page demande à window.claude :
+// « mcp » (Supabase), « sample » (Claude) et « tts » (voix). La page elle-même reste identique.
+(() => {
+  const EXPIRED = 'Ta connexion a expiré. Recharge la page pour te reconnecter.';
+  const NO_CLAUDE = "Claude n'est pas branché sur cette version. Crée tes séries dans claude.ai : tu les retrouves ici dans l'Historique, bouton « Reprendre ».";
+
+  async function post(path, body) {
+    let r;
+    try {
+      r = await fetch(path, { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    } catch { throw new Error('Connexion impossible. Vérifie ta connexion internet et réessaie.'); }
+    if (r.type === 'opaqueredirect' || r.status === 401) throw new Error(EXPIRED);
+    if (!r.ok) throw new Error((await r.json().catch(() => null))?.error || 'Le serveur du tuteur ne répond pas. Réessaie.');
+    return r;
+  }
+
+  const mcp = {
+    async callTool(_server, _tool, { query }) {
+      return { payload: await (await post('/api/sql', { query })).json() };
+    },
+  };
+
+  // Le serveur renvoie une ligne JSON par événement : {"t": morceau}, puis {"done": true} ou {"error": message}.
+  async function sample(input, { onText } = {}, task = 'chat') {
+    const messages = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
+    const reader = (await post('/api/claude', { messages, task })).body.pipeThrough(new TextDecoderStream()).getReader();
+    let text = '', buffer = '', done = false;
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      buffer += chunk.value;
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+      for (const line of lines) {
+        if (!line) continue;
+        const event = JSON.parse(line);
+        if (event.error) throw new Error(event.error);
+        if (event.done) done = true;
+        if (event.t) { text += event.t; onText?.({ text }); }
+      }
+    }
+    if (!done) throw new Error('La réponse de Claude a été coupée. Réessaie.');
+    return { text };
+  }
+  sample.json = async prompt => {
+    const { text } = await sample(prompt, {}, prompt.includes('# Tâche : corriger') ? 'correct' : 'exercises');
+    try { return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); }
+    catch { throw Object.assign(new Error(), { code: 'invalid_json' }); }
+  };
+
+  // Sans clé API : une réponse écrite identique au modèle est validée ; sinon on montre le modèle, sans noter.
+  const offline = async () => { throw new Error(NO_CLAUDE); };
+  offline.json = async prompt => {
+    const field = name => prompt.match(new RegExp('^' + name + ' : (.*)$', 'm'))?.[1] ?? '';
+    const model = field('Réponse modèle');
+    if (!prompt.includes('# Tâche : corriger') || !model) throw new Error(NO_CLAUDE);
+    const plain = s => s.normalize('NFC').replace(/[.?!。]+\s*$/, '').replace(/\s+/g, ' ').trim();
+    if (plain(field('Réponse de Thomas')) === plain(model)) return { verdict: 'correct', explication: '', tags: [] };
+    throw new Error(`Sans Claude, je ne peux pas juger une autre formulation. Réponse modèle : ${model}`);
+  };
+
+  const config = fetch('/api/config', { redirect: 'manual' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  self.claude = {
+    async use(name) {
+      if (name === 'mcp') return mcp;
+      if (name === 'sample') return (await config).claude ? sample : offline;
+      return null; // tts : la page utilise alors la voix coréenne du navigateur
+    },
+  };
+})();

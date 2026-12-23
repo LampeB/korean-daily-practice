@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuteur de coréen</title>
+<meta name="claude:search" content="Un tuteur de coréen personnel qui suit le parcours débutant Sejong (livres 1 à 4, A1-A2) leçon par leçon : carte des leçons validées ou à faire, cours avec exemples audio, exercices corrigés par Claude et chat. Bande d’en-tête bleu profond avec le titre de la prochaine leçon en grand hangeul, accents rouges, thème clair et sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0b1026);--card:light-dark(#ffffff,#141b3a);--ink:light-dark(#0e1330,#eef1ff);--muted:light-dark(#5a6180,#a3abcf);
+--line:light-dark(#dfe3f0,#26305a);--soft:light-dark(#eef1fa,#1b2350);
+--blue:light-dark(#1f3fc4,#7d95ff);--btn:light-dark(#1f3fc4,#3457ff);--deep:light-dark(#1631a8,#101a52);--red:light-dark(#d62839,#ff5c6c);--gold:light-dark(#f2b632,#f6c453);
+--ok:light-dark(#e2f4ea,#123526);--okb:light-dark(#2f9e62,#47c784);--mid:light-dark(#fff3d6,#3a2f12);--midb:light-dark(#e0a92a,#d9a733);--bad:light-dark(#fde6e8,#3d1620);--badb:light-dark(#d62839,#ff5c6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:"Archivo","IBM Plex Sans KR",sans-serif;font-weight:800;letter-spacing:-.01em}
+.ko-big{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+.primary{background:var(--red);border-color:var(--red);color:#fff}
+.primary:hover{color:#fff;border-color:var(--red);filter:brightness(1.08)}
+select,input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{resize:vertical}
+[hidden]{display:none!important}
+/* En-tête : bande bleue (en haut sur tablette et téléphone, barre latérale sur grand écran) */
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-12vw;top:-30%;width:min(60vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3157ff,transparent 70%);opacity:.5;pointer-events:none}
+.hwrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,44px) max(16px,4vw) 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 24px;align-items:center}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
+header p{margin:8px 0 0;opacity:.85;max-width:52ch}
+.ko-big{font-size:clamp(64px,12vw,140px);line-height:.95;text-align:right;color:#fff;text-shadow:6px 6px 0 var(--red)}
+.ko-sub{display:block;text-align:right;font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;opacity:.85;margin-top:10px;text-shadow:none}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14px}
+.stats span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px}
+.stats b{font-size:18px;margin-right:6px}
+.tabs{grid-column:1/-1;display:flex;gap:4px;margin-top:18px;padding:5px;background:rgba(255,255,255,.1);border-radius:14px;overflow-x:auto}
+.tabs button{border:0;border-radius:10px;flex:1 0 auto;background:transparent;color:#fff}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.12)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--deep)}
+.sbooks{display:none}
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,4vw) 0}
+@media(max-width:700px){.hwrap{grid-template-columns:minmax(0,1fr)}.ko-big{text-align:left;font-size:72px}.ko-sub{text-align:left}}
+
+/* Grand écran : barre latérale + colonnes côte à côte */
+@media(min-width:1100px){
+ .shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+ header{position:sticky;top:0;height:100vh;overflow-y:auto}
+ header::after{right:-180px;top:-120px;width:420px}
+ .hwrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:28px 22px;max-width:none;min-height:100%}
+ header h1{font-size:30px}
+ header p{font-size:14px}
+ .ko-big{order:-1;text-align:left;font-size:64px;margin-bottom:18px;text-shadow:4px 4px 0 var(--red)}
+ .ko-sub{text-align:left;font-size:13px;margin-top:8px}
+ .stats{flex-direction:column;align-items:stretch}
+ .stats span{border-radius:10px}
+ .tabs{flex-direction:column;background:transparent;padding:0;margin-top:22px;gap:2px}
+ .tabs button{text-align:left;padding:10px 14px}
+ .sbooks{display:grid;gap:12px;margin-top:auto;padding-top:24px}
+ .sbook{font-size:13px}.sbook .bar{background:rgba(255,255,255,.15);margin-top:5px;height:6px}.sbook .n{float:right;opacity:.8}
+ main{max-width:none;margin:0;padding:24px 28px 0}
+ .cols{display:grid;gap:20px;align-items:start}
+ .cols>.cside{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:thin}
+ #panel-path{grid-template-columns:minmax(0,1fr) minmax(360px,440px);grid-template-areas:"main side"}
+ #panel-path>.cside{grid-area:side}#panel-path>.cmain{grid-area:main}
+ #panel-ex{grid-template-columns:minmax(380px,460px) minmax(0,1fr)}
+ #panel-chat{grid-template-columns:minmax(280px,340px) minmax(0,1fr)}
+ #panel-hist{grid-template-columns:minmax(340px,420px) minmax(0,1fr)}
+ #panel-ex .row{grid-template-columns:minmax(0,1fr) auto}#panel-ex .row #go{grid-column:1/-1}
+ #series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+ #series>.card{margin:0}#series>.series-head{grid-column:1/-1}
+ #log{max-height:calc(100vh - 290px);min-height:320px}
+ #path-now.now{grid-template-columns:minmax(0,1fr)}
+ #path-now .h2s{font-size:32px}
+}
+.card.nextc{border:2px solid var(--blue)}
+.quick{display:grid;gap:8px}.quick button{text-align:left;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.row label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--muted);font-size:14px;margin:8px 0 0}
+.alert{background:var(--mid);border:1px solid var(--midb);border-radius:12px;padding:12px 14px;margin:14px 0}
+.series-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.series-head h2{margin:0;font-size:30px}
+.score{font-weight:700;color:var(--red)}
+.ex{border-left:6px solid var(--blue)}
+.ex .meta{font-size:13px;color:var(--muted);margin:0 0 4px}
+.q{font-weight:600;margin:0 0 10px;font-size:17px}
+.support{font-size:22px;background:var(--soft);border-radius:12px;padding:12px 16px;margin:0 0 12px;white-space:pre-wrap}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:10px}
+.choices button{text-align:left;font-weight:500;font-size:17px}
+.choices button[aria-pressed=true]{border:2px solid var(--blue);background:var(--soft);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fb{margin-top:12px;border-radius:12px;padding:12px 16px;white-space:pre-wrap;border:1px solid var(--line)}
+.fb.correct{background:var(--ok);border-color:var(--okb)}.fb.presque{background:var(--mid);border-color:var(--midb)}.fb.incorrect{background:var(--bad);border-color:var(--badb)}
+#log{display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow-y:auto;padding:4px 2px 12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.55}
+.msg.me{align-self:flex-end;background:var(--btn);color:#fff;white-space:pre-wrap}
+.msg.ai{align-self:flex-start;background:var(--soft)}
+.msg.ai ul{margin:6px 0;padding-left:20px}.msg.ai p{margin:0 0 6px}
+.chat-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:8px}
+.small{min-height:36px;padding:5px 12px;font-size:14px}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}.check input{width:20px;height:20px;accent-color:var(--blue)}
+.words{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.word{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px}
+.word b{font-size:24px;font-weight:600}.word span{grid-column:1/-1;font-size:15px}
+.h2s{margin:0 0 10px;font-size:28px;line-height:1.1}
+.lesson{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.lesson:first-child{border-top:0}.lesson b{color:var(--blue)}
+.mod{font-size:13px;color:var(--muted);margin:14px 0 4px;font-weight:700}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap;font-weight:500}
+.tag.done{background:var(--ok);color:light-dark(#1d6b42,#7fe0aa)}.tag.cur,.tag.part{background:var(--mid)}.tag.todo{background:var(--soft);color:var(--muted)}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}.hrow .t{font-weight:600}.hrow .d{font-size:13px;color:var(--muted)}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.review li{margin-bottom:10px}
+/* Parcours : carte « où j'en suis » et carte des leçons */
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:2px solid var(--blue)}
+.now .h2s{font-size:clamp(28px,4vw,40px)}
+@media(max-width:900px){.now{grid-template-columns:minmax(0,1fr)}}
+.bookh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.bookh h2{margin:0}
+.lmap{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-top:14px}
+.lrow{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:14px;font-weight:400;min-height:64px}
+.lrow b{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted);font-size:16px}
+.lrow .t{font-weight:600;line-height:1.3}.lrow .tag{justify-self:start;font-size:12px;padding:1px 8px}
+.lrow.done b{background:var(--okb);color:#fff}.lrow.part b{background:var(--gold);color:#3a2a00}.lrow.next{border:2px solid var(--red)}.lrow.next b{background:var(--red);color:#fff}
+.lrow.lock{opacity:.55}.lrow.lock b{background:transparent;border:1px dashed var(--line)}
+.lrow[aria-current=true]{outline:3px solid var(--blue);outline-offset:1px}
+.notions{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:8px 0 12px}
+.notion{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:15px}
+.notion .ko{font-size:19px;font-weight:600;margin-right:6px}
+.dots{letter-spacing:2px;color:var(--red);font-size:13px;white-space:nowrap}
+.gram{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:6px 0;align-items:center}
+.cours{border-top:6px solid var(--red)}.cours h3{margin:16px 0 4px;font-size:19px;color:var(--blue)}.cours .ex-ko{font-size:20px;font-weight:600}
+summary{cursor:pointer;min-height:32px}
+footer{color:var(--muted);font-size:13px;padding:10px 0 40px}
+@media(prefers-reduced-motion:no-preference){.ex,.lrow{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+/* ===== Charte PonderIn v7 « mélange » : papier mat sur l'étang ===== */
+:root,:root[data-theme]{color-scheme:dark;
+--w1:#234A42;--w2:#1C3A33;--w3:#14241F;--on:#F3EBDD;--onm:rgba(243,235,221,.72);--acc:#E8B07A;--bar:rgba(18,29,25,.86);--glass:rgba(0,0,0,.2);--gline:rgba(243,235,221,.22);
+--paper:#F3EBDD;--paper2:#EAE0CE;--pline:rgba(42,38,32,.25);--shadow:0 2px 0 rgba(0,0,0,.18),0 8px 16px rgba(0,0,0,.22);
+--bg:#1C3A33;--card:#F3EBDD;--ink:#2A2620;--muted:#5C564B;--line:rgba(42,38,32,.15);--soft:#EAE0CE;
+--blue:#2A2620;--btn:#9A4A14;--deep:#1C3A33;--red:#9A4A14;--gold:#9A4A14;
+--kn:#709E5E;--kn2:#86AC61;--st:#9C7A4E;--ok:#DCE6CC;--mid:#EFE2C6;--bad:#EBD9C4;--okb:#709E5E;--midb:#C49A55;--badb:#9C7A4E;
+--lock:rgba(243,235,221,.14);--lockl:rgba(243,235,221,.5)}
+:root[data-theme=light]{color-scheme:light;
+--w1:#DCEBE5;--w2:#C6DED5;--w3:#B3D1C6;--on:#173A33;--onm:#35544D;--acc:#7A3509;--bar:rgba(251,247,239,.92);--glass:rgba(255,255,255,.45);--gline:rgba(23,58,51,.18);
+--paper:#FBF7EF;--paper2:#F1E9DA;--shadow:0 1px 0 rgba(23,58,51,.12),0 6px 14px rgba(23,58,51,.16);--bg:#C6DED5;
+--lock:rgba(255,255,255,.4);--lockl:rgba(23,58,51,.45)}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;
+--w1:#DCEBE5;--w2:#C6DED5;--w3:#B3D1C6;--on:#173A33;--onm:#35544D;--acc:#7A3509;--bar:rgba(251,247,239,.92);--glass:rgba(255,255,255,.45);--gline:rgba(23,58,51,.18);
+--paper:#FBF7EF;--paper2:#F1E9DA;--shadow:0 1px 0 rgba(23,58,51,.12),0 6px 14px rgba(23,58,51,.16);--bg:#C6DED5;
+--lock:rgba(255,255,255,.4);--lockl:rgba(23,58,51,.45)}}
+body{background:radial-gradient(130% 95% at 35% 0%,var(--w1),var(--w2) 55%,var(--w3)) fixed;color:var(--on);font-family:"Space Grotesk","Noto Serif KR",system-ui,sans-serif;word-break:keep-all}
+h1,h2,h3,.disp,.h2s{font-family:"DM Serif Display","Noto Serif KR",serif;font-weight:400;letter-spacing:0}
+.ko-big,.kr{font-family:"Noto Serif KR",serif}
+label,.tag,.stats span,.card>p.note:first-child,.bookh .note,.chat-bar .note{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+label.check{font-family:"Space Grotesk",sans-serif;text-transform:none;letter-spacing:0;font-size:15px}
+/* papier mat */
+.card,.alert{background:var(--paper);color:var(--ink);border:1px solid var(--pline);border-radius:14px;box-shadow:var(--shadow);padding:22px 24px}
+.card .note,.alert .note{color:var(--muted)}
+.card>p.note:first-child{color:#9A4A14;font-weight:700}
+.now{transform:rotate(-.6deg)}
+.card.nextc,.now{box-shadow:0 0 0 2px var(--acc),var(--shadow)}
+button{border-radius:10px;border:1px solid var(--pline);background:var(--paper2);color:var(--ink);box-shadow:none;font-weight:700;font-family:"Space Grotesk",sans-serif}
+button:hover{background:var(--paper);color:var(--ink)}
+.primary,.primary:hover{background:#9A4A14;color:#fff;border-color:#9A4A14}
+.primary:hover{background:#86400F}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input[type=text],textarea{border-radius:10px;border:1px solid rgba(42,38,32,.3);background:#FFFDF8;color:var(--ink);font-family:"Space Grotesk",sans-serif}
+main>.note,footer{color:var(--onm)}
+.tag{background:var(--paper2);color:var(--ink);font-size:11px}.tag.done{background:var(--ok);color:#3B5A2C}.tag.part,.tag.cur{background:var(--mid);color:#6B4A20}.tag.todo{color:var(--muted)}
+.bar{background:var(--st);height:8px;border-radius:999px;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.bar i{background:var(--kn);border-radius:999px}
+.support,.notion,.word,.msg.ai{background:var(--paper2);border-radius:10px;border:1px solid var(--line);box-shadow:none}
+.ex{border-left:0}
+.choices button{background:var(--paper2);border-radius:10px;font-family:"Noto Serif KR","Space Grotesk",serif;font-weight:600}
+.choices button[aria-pressed=true]{background:#9A4A14;color:#fff;border-color:#9A4A14}
+.fb{border:0;border-radius:10px}.fb.correct{background:var(--ok)}.fb.presque{background:var(--mid)}.fb.incorrect{background:var(--bad)}
+.msg.me{background:#9A4A14;color:#fff;border-radius:14px 14px 4px 14px}
+.score,.dots{color:#9A4A14;font-family:"Space Mono",monospace}.cours h3{color:#9A4A14}
+.lesson b{color:#9A4A14}
+/* en-tête sur l'eau */
+header{background:transparent;color:var(--on)}header::after{display:none}
+.hwrap{max-width:1500px}
+.ko-big{color:var(--on);text-shadow:none}
+.stats span{background:var(--glass);border:1px solid var(--gline);color:var(--on)}
+.tabs{background:var(--glass);border:1px solid var(--gline);border-radius:12px}
+.tabs button{color:var(--on);background:transparent;border:0;box-shadow:none;border-radius:9px;font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.tabs button:hover{background:var(--glass);color:var(--on)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.hello{font:400 clamp(44px,6vw,64px)/1 "DM Serif Display",serif;color:var(--on);margin:6px 0 18px}
+/* parcours : chemin de nénuphars */
+#path-list>.card{background:var(--glass);border:1px solid var(--gline);box-shadow:none;color:var(--on)}
+#path-list>.card .note{color:var(--onm)}
+#path-list>.card .bar{display:none}
+.bookh h2{font-size:26px;color:var(--acc)}
+.lmap{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 6px;margin-top:22px;padding-bottom:18px}
+.lrow{display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;box-shadow:none;border:0;border-radius:12px;padding:6px 4px;min-height:0;color:var(--on);text-align:center;font-weight:500}
+.lrow:nth-child(4n+2),.lrow:nth-child(4n+3){transform:translateY(16px)}
+.lrow:hover{background:var(--glass);color:var(--on)}
+.lrow b{position:relative;width:62px;height:62px;border-radius:0;background:none!important;border:0!important;color:#fff;font:700 18px "Space Grotesk",sans-serif;display:grid;place-items:center;isolation:isolate;filter:drop-shadow(1px 4px 3px rgba(0,0,0,.35))}
+.lrow b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kn);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-34 -34 68 68'%3E%3Cpath d='M0 0 L22.6 -21.5 A31 27.9 0 1 0 30.4 -6.1 Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-34 -34 68 68'%3E%3Cpath d='M0 0 L22.6 -21.5 A31 27.9 0 1 0 30.4 -6.1 Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.lrow:nth-child(3n) b::before{transform:rotate(130deg)}.lrow:nth-child(3n+1) b::before{transform:rotate(250deg)}
+.lrow.part b::before{background:var(--kn2)}
+.lrow.todo b::before{background:var(--st)}
+.lrow.lock{opacity:1}.lrow.lock b{filter:none;color:var(--onm)}.lrow.lock b::before{background:var(--lock)}
+.lrow.done b::after{content:"";position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:50%;background:#F3EBDD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%234E6B32' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.lrow.next b{outline:3px solid var(--acc);outline-offset:4px;border-radius:50%!important}
+.lrow .t{font-size:13px;line-height:1.3}
+.lrow .tag{font-size:10px;padding:1px 8px;background:var(--glass);color:var(--onm)}
+.lrow .tag.done{background:rgba(112,158,94,.35);color:var(--on)}.lrow .tag.part{background:rgba(196,154,85,.3);color:var(--on)}
+.lrow[aria-current=true]{outline:none;background:var(--glass)}
+.lrow[aria-current=true] .t{text-decoration:underline 2px var(--acc);text-underline-offset:4px}
+#path-old{color:var(--ink)}
+@media(min-width:1100px){
+ .shell{display:block}
+ header{position:sticky;top:0;height:auto;overflow:visible;z-index:10;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--gline)}
+ .hwrap{display:flex;flex-direction:row;align-items:center;gap:18px;padding:12px 40px;max-width:none;min-height:0}
+ .htext{display:flex;align-items:center;gap:18px;order:0}
+ header h1{font-size:24px;white-space:nowrap}header h1::after{content:" · 세종";font-family:"Noto Serif KR",serif;font-size:.8em}
+ .htext>p{display:none}
+ .stats{flex-direction:row;margin:0;gap:6px}.stats span{padding:4px 10px;font-size:11px}.stats b{font-size:14px}
+ .ko-big{display:none}
+ .tabs{flex-direction:row;margin:0 0 0 auto;padding:4px;gap:2px;order:2}
+ .tabs button{padding:8px 14px;min-height:40px}
+ .sbooks{display:none}
+ main{padding:26px 40px 0;max-width:1600px;margin:0 auto}
+ #panel-path{grid-template-columns:minmax(0,1fr) minmax(380px,470px);grid-template-areas:"main side"}
+ .cols>.cside{top:96px;max-height:calc(100vh - 120px)}
+}
+@media(max-width:1099px){.hwrap .ko-big{display:none}header{padding-bottom:6px}}
+
+.lrow .tag{font-family:"Space Grotesk",sans-serif;text-transform:none;letter-spacing:0;font-size:11px;white-space:nowrap}
+:root[data-theme=light] .tabs button[aria-selected=true]{background:#173A33;color:#FBF7EF}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .tabs button[aria-selected=true]{background:#173A33;color:#FBF7EF}}
+@media(min-width:1100px){
+ .stats{flex-wrap:nowrap}.stats span{white-space:nowrap;letter-spacing:.02em;font-size:10.5px;padding:4px 8px}
+ .tabs button{font-size:11.5px;letter-spacing:.02em;padding:8px 11px}
+ header h1{font-size:22px}
+}
+@media(min-width:1100px) and (max-width:1450px){.stats span:nth-child(n+2){display:none}}
+
+.lrow .tag{border:1px solid transparent;font-weight:600;padding:2px 9px}
+.lrow .tag.done{background:#709E5E;color:#fff;border-color:#709E5E}
+.lrow .tag.part{background:#E8B07A;color:#3A2410;border-color:#E8B07A}
+.lrow .tag.todo{background:#F3EBDD;color:#5C3A1E;border-color:#9C7A4E}
+.lrow .tag.lock{background:transparent;color:var(--onm);border:1px dashed var(--lockl)}
+
+.bk-ko{font-family:"Noto Serif KR",serif;font-size:.6em;opacity:.75;margin-left:6px}
+.lrow .t .tko{display:block;font-family:"Noto Serif KR",serif;font-size:12px;opacity:.75;margin-top:2px}
+.koline{margin:-4px 0 10px;color:var(--muted);font-size:15px}.koline .kr{font-size:19px;color:var(--ink);font-weight:600;margin-right:4px}
+#path-detail .gram,#path-now .gram{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.gi{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:2px}
+.gi.seen{background:#709E5E;color:#fff}.gi.new{border:2px dashed #9C7A4E}
+.gb .kr{font-size:17px}
+.gm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:13px;color:var(--muted)}
+.gp{font:700 10.5px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px}
+.gp.seen{background:#DCE6CC;color:#3B5A2C}.gp.new{background:#EFE2C6;color:#6B4A20}
+.seg{display:inline-flex;gap:3px}.seg i{width:16px;height:7px;border-radius:3px;background:rgba(42,38,32,.15)}.seg i.on{background:#709E5E}
+.bk-note{margin:6px 0 0;font-size:13px;color:var(--onm)}#path-list .bk-note .kr{font-family:"Noto Serif KR",serif}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="hwrap">
+  <div class="htext">
+   <h1>Mon coréen, leçon par leçon</h1>
+   <p>Le parcours Sejong de l’A1 à l’A2, avec Claude comme tuteur : cours, exercices corrigés et questions.</p>
+   <div class="stats" id="stats"><span>Chargement de ta progression…</span></div>
+  </div>
+  <div class="ko-big" aria-hidden="true"><span id="hero-ko">한국어</span><span class="ko-sub" id="hero-sub">Prochaine leçon</span></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+   <button type="button" role="tab" id="tab-path" aria-selected="true">Mon parcours</button>
+   <button type="button" role="tab" id="tab-ex" aria-selected="false">Exercices</button>
+   <button type="button" role="tab" id="tab-chat" aria-selected="false">Discuter avec Claude</button>
+   <button type="button" role="tab" id="tab-hist" aria-selected="false">Historique</button>
+  </nav>
+  <div class="sbooks" id="side-books"></div>
+ </div>
+</header>
+
+<main>
+ <div id="warn" class="alert" hidden></div>
+
+ <section id="panel-path" class="cols">
+  <div class="cside">
+   <div class="hello" id="hello">bonsoir.</div>
+   <div class="card now" id="path-now"><p class="note">Chargement de ton parcours…</p></div>
+   <div id="path-detail"></div>
+  </div>
+  <div class="cmain">
+   <div id="path-list"><div class="card"><p class="note">Chargement…</p></div></div>
+   <details class="card" id="path-old"><summary><b>Mes 15 premières leçons</b> <span class="note">(cours suivis avant ce parcours)</span></summary><div id="path-old-list"></div></details>
+  </div>
+ </section>
+
+ <section id="panel-ex" class="cols" hidden>
+  <div class="cside">
+   <form id="gen" class="card">
+   <div class="row">
+    <div>
+     <label for="focus">Sur quoi travailler ?</label>
+     <select id="focus">
+      <option value="auto">Révision du jour (rappels et erreurs)</option>
+      <option value="erreurs">Mes erreurs fréquentes</option>
+      <option value="lecon">Une leçon précise…</option>
+      <option value="libre">Un thème précis…</option>
+     </select>
+     <select id="lesson-pick" hidden style="margin-top:8px" aria-label="Leçon"></select><input type="hidden" id="learn">
+     <input id="theme" type="text" placeholder="Ex. : commander au café, 에 et 에서…" maxlength="200" hidden style="margin-top:8px">
+    </div>
+    <div>
+     <label for="count">Exercices</label>
+     <select id="count"><option>4</option><option selected>6</option><option>8</option><option>10</option></select>
+    </div>
+    <button id="go" type="submit" class="primary">Créer ma série</button>
+   </div>
+   <label class="check"><input type="checkbox" id="new-words"> Ajouter 1 mot nouveau de la liste officielle NIKL</label>
+   <p class="note" id="gen-status">Chaque série est créée avec ton abonnement Claude.</p>
+  </form>
+   <div id="ex-aside"></div>
+  </div>
+  <div class="cmain"><div id="series"></div></div>
+ </section>
+
+ <section id="panel-chat" class="cols" hidden>
+  <div class="cside">
+   <div class="card">
+    <h2 class="h2s">Idées de questions</h2>
+    <div class="quick" id="quick">
+     <button type="button" class="small" data-q="Explique-moi simplement la grammaire de ma prochaine leçon, avec des exemples.">La grammaire de ma prochaine leçon</button>
+     <button type="button" class="small" data-q="On pratique : pose-moi des questions simples en coréen avec mon vocabulaire et corrige mes réponses.">Pratiquer la conversation</button>
+     <button type="button" class="small" data-q="Quelles sont mes erreurs les plus fréquentes et comment les éviter ?">Mes erreurs fréquentes</button>
+     <button type="button" class="small" data-q="Quelle est la différence entre 수 있어요 et 도 돼요 ?">수 있어요 ou 도 돼요 ?</button>
+     <button type="button" class="small" data-q="Corrige ces phrases : ">Corriger mes phrases</button>
+    </div>
+    <p class="note">Claude connaît ta progression, ton vocabulaire et tes erreurs récentes.</p>
+   </div>
+  </div>
+  <div class="cmain">
+   <div class="card">
+   <div class="chat-bar"><span class="note" style="margin:0">Pose une question, demande une explication ou dis « on pratique ».</span><button type="button" id="reset" class="small">Nouvelle conversation</button></div>
+   <div id="log" aria-live="polite"></div>
+   <form id="chat" class="send">
+    <textarea id="msg" rows="2" maxlength="4000" placeholder="Ex. : Quelle est la différence entre 수 있어요 et 도 돼요 ?" aria-label="Ton message"></textarea>
+    <button id="send" type="submit" class="primary">Envoyer</button>
+   </form>
+   <p class="note" id="chat-status"></p>
+  </div>
+  </div>
+ </section>
+
+ <section id="panel-hist" class="cols" hidden>
+  <div class="cside">
+   <div class="card">
+    <div class="series-head"><h2 class="h2s">Mes séries</h2><button type="button" id="h-refresh" class="small">Actualiser</button></div>
+    <div id="h-sets"><p class="note">Chargement…</p></div>
+   </div>
+   <div class="card">
+    <h2 class="h2s">Mes conversations</h2>
+    <div id="h-convs"><p class="note">Chargement…</p></div>
+   </div>
+  </div>
+  <div class="cmain"><div id="h-detail"><div class="card empty"><p class="note">Choisis une série à gauche pour la revoir ici.</p></div></div></div>
+ </section>
+ <footer>Ta progression est lue et enregistrée dans ta base Supabase « korean-daily-practice ». Les résultats ici sont de la pratique : ils ne changent pas les niveaux validés par ton professeur.</footer>
+</main>
+</div>
+
+<script>
+{
+const PROJECT='htqmtnapjmivmrjiasyj';
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+let sample=null,mcp=null,tts=null,profile=null,userId=null,current=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function keepLocal(){ // copie locale de chaque série, au cas où Supabase ne répond pas
+ if(!current)return;
+ store.set('tuteur-serie',current);
+ const all=(store.get('tuteur-historique')||[]).filter(s=>s.key!==current.key);
+ all.unshift(current);store.set('tuteur-historique',all.slice(0,40));
+}
+
+// ---------- Supabase via le connecteur ----------
+function parseRows(result){
+ const blocks=[];
+ const p=result?.payload;
+ if(typeof p==='string')blocks.push(p);else if(p&&typeof p==='object'){if(Array.isArray(p))return p;if(typeof p.result==='string')blocks.push(p.result);else if(Array.isArray(p.result))return p.result}
+ for(const c of [...(result?.content||[]),...(p?.content||[])])if(c?.type==='text')blocks.push(c.text);
+ const sc=result?.structuredContent??p?.structuredContent;if(sc){if(Array.isArray(sc))return sc;if(Array.isArray(sc.result))return sc.result;if(typeof sc.result==='string')blocks.push(sc.result)}
+ for(const b of blocks){
+  let t=b;try{const o=JSON.parse(b);if(Array.isArray(o))return o;if(typeof o?.result==='string')t=o.result}catch{}
+  // La phrase d'introduction cite déjà la balise <untrusted-data-…> : on prend la dernière balise ouvrante avant la fermante.
+  const close=t.lastIndexOf('</untrusted-data-'),open=close>=0?t.lastIndexOf('<untrusted-data-',close):-1;
+  const m=open>=0?[null,t.slice(t.indexOf('>',open)+1,close).trim()]:null;
+  if(m){
+   try{return JSON.parse(m[1])}catch{}
+   try{return JSON.parse(JSON.parse('"'+m[1]+'"'))}catch{} // texte encore échappé (\" au lieu de ")
+   try{return JSON.parse(m[1].replace(/\\"/g,'"').replace(/\\\\/g,'\\'))}catch{}
+  }
+ }
+ const all=blocks.join(' ').replace(/\s+/g,' '),k=all.indexOf('<untrusted-data');
+ const txt=(k>=0?all.slice(all.indexOf('>',k)+1,all.indexOf('>',k)+161):all.slice(0,160));
+ throw new Error(result?.isError||p?.isError?'Supabase a refusé la requête : '+txt:'Réponse inattendue de Supabase'+(txt?' : '+txt:''));
+}
+async function sql(query){
+ if(!mcp)throw new Error('Connecteur Supabase indisponible');
+ const r=await mcp.callTool('Supabase','execute_sql',{project_id:PROJECT,query});
+ return parseRows(r);
+}
+function lit(v){ // littéral SQL sûr (dollar-quoting avec une étiquette aléatoire)
+ if(v==null)return 'null';
+ const s=String(v);let tag;
+ do{tag='$q'+Math.random().toString(36).slice(2,8)+'$'}while(s.includes(tag));
+ return tag+s+tag;
+}
+const uuidOk=s=>/^[0-9a-f-]{36}$/i.test(String(s));
+
+const PROFILE_SQL=`select json_build_object(
+ 'user_id',(select user_id from korean_lesson_progress limit 1),
+ 'lessons',(select json_agg(json_build_object('n',lesson_number,'m',module_number,'t',title,'s',source_status,'lvl',mastery_level,'d',left(source_details,80)) order by lesson_number) from korean_lesson_progress),
+ 'items',(select json_agg(json_build_object('id',i.item_id,'type',i.item_type,'expr',i.expression,'meaning',left(i.meaning,50),'stage',i.teaching_stage,'att',i.first_attestation,'lvl',m.mastery_level,'err',m.knowledge_errors) order by i.item_id) from korean_learning_items i left join korean_item_mastery m using(user_id,item_id) where i.teaching_stage<>'not_taught'),
+ 'reviews',(select json_agg(json_build_object('id',item_id,'p',priority,'r',reason,'due',due_on) order by due_on nulls last) from korean_review_plan),
+ 'corrections',(select json_agg(x) from (select response_text,reference_answer,verdict,error_tags,teacher_note,corrected_at from korean_corrections where verdict<>'correct' order by corrected_at desc limit 25) x),
+ 'attempts',(select json_agg(x) from (select notion,answer,expected,verdict,error_tags,created_at from korean_tutor_attempts order by created_at desc limit 40) x),
+ 'new_words',(select json_agg(x) from (select entry_id,word,meaning_fr,introduced_at from korean_tutor_new_words order by introduced_at desc limit 80) x)
+)::text as profile`;
+
+const CUR_SQL=`select json_build_object(
+ 'cur',(select json_agg(json_build_object('id',lesson_id,'b',book,'l',lesson,'lv',level,'bt',book_title,'ko',topic_ko,'t',title,'v',vocab_theme,'g',grammar,'r',is_review) order by lesson_id) from korean_curriculum),
+ 'lp',(select json_agg(json_build_object('id',lesson_id,'s',status,'sc',best_score,'v',vocab)) from korean_tutor_lesson_progress)
+)::text as profile`;
+const NIKL_SQL=`select json_build_object(
+ 'nikl',(select json_agg(x) from (select n.entry_id id,n.word_surface w,n.part_of_speech pos,n.hanja h,left(n.explanation_ko,40) ex from korean_nikl_lexicon n where n.part_of_speech in ('명사','동사','형용사','부사') and not exists(select 1 from korean_learning_items i where i.expression=n.word_surface) and not exists(select 1 from korean_tutor_new_words t where t.entry_id=n.entry_id) order by n.frequency_rank nulls last limit 40) x)
+)::text as profile`;
+// Le connecteur coupe les longues réponses : on lit le JSON par morceaux de 4000 caractères.
+async function loadPart(q,col='profile'){
+ const CH=4000;let txt='',n=Infinity;
+ for(let off=1;off<=n&&off<400000;off+=CH){
+  const rows=await sql(`with z as (${q}) select substr(${col},${off},${CH}) as c, length(${col}) as n from z`);
+  const r=rows?.[0];if(!r)break;n=Number(r.n)||0;txt+=r.c||'';
+ }
+ return txt?JSON.parse(txt):{};
+}
+async function loadProfile(){
+ const [core,cur,nikl]=await Promise.allSettled([loadPart(PROFILE_SQL),loadPart(CUR_SQL),loadPart(NIKL_SQL)]);
+ if(core.status!=='fulfilled')throw core.reason;
+ const p=core.value;
+ if(cur.status==='fulfilled')Object.assign(p,cur.value);else warn('Le parcours Sejong n’a pas pu être chargé ('+(cur.reason?.message||'erreur')+').');
+ if(nikl.status==='fulfilled')Object.assign(p,nikl.value);
+ if(!p?.lessons?.length)throw new Error('Aucune leçon trouvée');
+ if(uuidOk(p.user_id))userId=p.user_id;
+ return p;
+}
+
+function profileText(p){
+ if(!p)return 'Profil indisponible : Thomas a terminé les modules 1 à 3 du cours débutant Sejong (particules, présent/passé/futur poli, -고, 하고/같이, 안/못, -고 싶다, -(으)ㄹ 수 있다, -지만, -아서, transports, directions, -(으)세요, 주세요, -아/어도 돼요, -(으)면 안 돼요).';
+ const today=new Date().toLocaleDateString('fr-CA');
+ const L=[`Date du jour : ${today}.`,'## Leçons (Institut King Sejong, débutant)'];
+ for(const l of p.lessons)L.push(`- Leçon ${l.n} (module ${l.m}) « ${l.t} » : ${l.s}${l.lvl!=null?`, maîtrise ${l.lvl}/5`:''}`);
+ L.push("## Notions et mots (stage : practiced = pratiqué, introduced = présenté, mentioned = simple mention, uncertain = incertain)");
+ for(const i of p.items||[])L.push(`- ${i.id} [${i.type==='grammar'?'grammaire':'vocabulaire'} · ${i.stage}] ${i.expr}${i.meaning?' = '+i.meaning:''}${i.lvl!=null?` · maîtrise ${i.lvl}/5`:''}${i.err?` · erreurs ${i.err}`:''}`);
+ L.push('## Plan de révision');
+ for(const r of p.reviews||[])L.push(`- ${r.id} priorité ${r.p}${r.due?`, à revoir le ${r.due}`:''}${r.r?' : '+r.r:''}`);
+ L.push('## Erreurs relevées par le professeur (récentes)');
+ for(const c of p.corrections||[])L.push(`- a écrit « ${c.response_text||''} »${c.reference_answer?` au lieu de « ${c.reference_answer} »`:''} → ${c.verdict}${c.error_tags?.length?` [${c.error_tags.join(', ')}]`:''}${c.teacher_note?' — '+c.teacher_note:''}`);
+ if(!p.corrections?.length)L.push('- (aucune)');
+ L.push('## Mots nouveaux déjà introduits par le tuteur (présentés, à réviser régulièrement)');
+ for(const w of p.new_words||[])L.push(`- ${w.word} = ${w.meaning_fr} (introduit le ${String(w.introduced_at).slice(0,10)})`);
+ if(!p.new_words?.length)L.push('- (aucun)');
+ L.push('## Tentatives récentes avec le tuteur');
+ for(const a of p.attempts||[])L.push(`- ${a.verdict} · ${a.notion||''} : « ${a.answer} »${a.verdict!=='correct'&&a.expected?` (attendu « ${a.expected} »)`:''}${a.error_tags?.length?` [${a.error_tags.join(', ')}]`:''}`);
+ if(!p.attempts?.length)L.push('- (aucune)');
+ return L.join('\n');
+}
+
+const RULES=`Tu es le tuteur de coréen personnel de Thomas, un francophone qui apprend le coréen (niveau A1 vers A2) avec le programme débutant de l'Institut King Sejong.
+- Tu écris en français. Le coréen est toujours en hangeul, sans romanisation sauf si Thomas la demande.
+- Tu t'appuies sur son profil ci-dessous et tu cibles en priorité le plan de révision (priorités « Très haute » et « Haute ») et ses erreurs récurrentes : 수 있어요 / 도 돼요 / 면 안 돼요, 한테/에게, l'espace dans 이 책, 되지만 (pas 돼지만), l'orthographe de 도서관, 공원 et 쪽.
+- N'utilise que la grammaire et le vocabulaire de la liste du profil (« practiced » ou « introduced »). N'introduis jamais d'autre mot, même très courant (par exemple 앉다, 일어나다, 기다리다) : si une phrase en aurait besoin, choisis une autre phrase. Seule exception dans les exercices : les mots de la section « Mots nouveaux » quand elle est demandée. Dans le chat, si un mot inconnu est vraiment utile, signale-le comme nouveau avec son sens.
+- Une mention ou une réussite isolée ne prouvent pas la maîtrise.
+- Quand Thomas se trompe : la forme correcte, la règle en une ou deux phrases, un exemple court. Encourageant sans excès, concis, sans préambule.`;
+
+// ---------- Audio coréen ----------
+function speak(text,btn){
+ if(!text)return;
+ if(tts){tts.speak(text,{language:'ko',rate:.9}).catch(()=>fallbackSpeak(text));return}
+ fallbackSpeak(text);
+}
+function fallbackSpeak(text){
+ try{const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}
+}
+const hangul=t=>(String(t).match(/[\uAC00-\uD7A3][\uAC00-\uD7A3\s.,?!~…0-9]*/g)||[]).map(s=>s.trim()).filter(s=>s.length>1).join(' ');
+function speakBtn(text){const b=el('button','🔊 Écouter','small');b.type='button';b.onclick=()=>speak(text);return b}
+
+function sampleError(e){
+ const code=e?.code;
+ if(code==='not_granted'||code==='sampling_disabled')return "Claude n'est pas autorisé sur cette page. Recharge-la et accepte la demande d'accès.";
+ if(code==='rate_limited')return e.reason==='usage_limit'?"Tu as atteint ta limite d'usage Claude pour le moment. Réessaie plus tard.":'Trop de demandes à la fois. Attends un instant et réessaie.';
+ if(code==='invalid_json')return "La réponse de Claude était mal formée. Réessaie.";
+ if(code==='cancelled')return 'Annulé.';
+ return e?.message&&!code?e.message:"Claude n'a pas pu répondre. Réessaie.";
+}
+
+// ---------- Onglets ----------
+const TABS=['path','ex','chat','hist'];
+function tab(i){
+ TABS.forEach((n,k)=>{$('tab-'+n).setAttribute('aria-selected',String(k===i));$('panel-'+n).hidden=k!==i});
+ scrollTo({top:0});
+ if(i===2){loadChat();$('msg').focus()}
+ if(i===3)loadHistory();
+}
+TABS.forEach((n,k)=>$('tab-'+n).onclick=()=>tab(k));
+document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>{const q=b.dataset.q;$('msg').value=q;$('msg').focus();if(!q.endsWith(': '))$('chat').requestSubmit()});
+
+// ---------- Mots nouveaux (liste NIKL) ----------
+function newWordsTask(){
+ const list=(profile?.nikl||[]).map(w=>`- ${w.id} : ${w.w} (${w.pos}${w.h?', '+w.h:''}${w.ex&&w.ex!=='−'?', ex. '+w.ex:''})`).join('\n');
+ return `# Mots nouveaux
+Introduis UN SEUL mot NOUVEAU choisi dans cette liste officielle NIKL (les plus fréquents en premier). Choisis un mot utile qui s'intègre au thème, et ignore ceux que Thomas connaît déjà d'évidence (par exemple sous une autre forme).
+${list}
+Mets-le dans "nouveaux_mots" avec son "entry_id" exact, le mot et son sens français précis. Fais-le apparaître dans un ou deux exercices, placés à la fin de la série (jamais au début), avec la notion « Nouveau mot : … ». Dans ces exercices, la consigne rappelle le sens du mot (ex. « 앉다 = s'asseoir, mot nouveau »), et le mot n'est combiné qu'avec la grammaire et le vocabulaire déjà pratiqués. Aucun autre exercice n'utilise de mot hors du profil.
+`;
+}
+function renderNewWords(box,words){
+ if(!words?.length)return;
+ const c=el('div',null,'card');c.append(el('h2','Mots nouveaux','h2s'));
+ const g=el('div',null,'words');
+ for(const w of words){const x=el('div',null,'word');x.append(el('b',w.mot),speakBtn(w.mot),el('span',w.sens));g.append(x)}
+ c.append(g,el('p','Source : liste officielle de vocabulaire du NIKL (국립국어원). Traduction proposée par Claude.','note'));box.append(c);
+}
+async function saveNewWords(){
+ if(!mcp||!userId||!current?.nouveaux?.length)return;
+ const vals=current.nouveaux.map(w=>`('${userId}',${lit(w.entry_id)},${lit(w.mot)},${lit(w.sens)},${current.id?`'${current.id}'`:'null'})`).join(',');
+ try{
+  await sql(`insert into korean_tutor_new_words(user_id,entry_id,word,meaning_fr,set_id) values ${vals} on conflict do nothing`);
+  const ids=new Set(current.nouveaux.map(w=>w.entry_id));
+  if(profile){profile.nikl=(profile.nikl||[]).filter(w=>!ids.has(w.id));profile.new_words=[...current.nouveaux.map(w=>({word:w.mot,meaning_fr:w.sens,introduced_at:new Date().toISOString()})),...(profile.new_words||[])]}
+ }catch{warn("Les mots nouveaux n'ont pas pu être enregistrés dans Supabase.")}
+}
+
+// Contrôle du vocabulaire : chaque mot listé par Claude doit venir du profil (ou du mot nouveau proposé).
+const BASE_WORDS=new Set(['이다','아니다','있다','없다','하다','되다','저','나','제','내','우리','이','그','저것','이것','그것','여기','거기','저기','뭐','무엇','누구','어디','언제','왜','어떻게','네','아니요','안','못','씨','것','거','좀','아주','정말','너무','많이','잘']);
+function unknownWords(e,nouveaux){
+ if(!e.mots?.length||!profile?.items?.length)return [];
+ const known=(profile?.items||[]).map(i=>String(i.expr||'')).join(' ')+' '+(profile?.new_words||[]).map(w=>w.word).join(' ')+' '+lessonVocab().map(w=>w.ko).join(' ')+' '+(Array.isArray(nouveaux)?nouveaux.map(w=>String(w?.mot||'')).join(' '):'');
+ return e.mots.filter(m=>{const w=m.replace(/[^\uAC00-\uD7A3]/g,'');if(!w||BASE_WORDS.has(w))return false;const stem=w.endsWith('다')&&w.length>1?w.slice(0,-1):w;const noun=w.endsWith('하다')&&w.length>2?w.slice(0,-2):'';return !(noun&&known.includes(noun))&&!known.includes(w)&&!known.includes(stem+'다')&&!(stem.length>1&&known.includes(stem))});
+}
+function normEx(e){return {type:['choix','ecrit','ecoute'].includes(e?.type)?e.type:'ecrit',notion:String(e?.notion||''),consigne:String(e?.consigne||''),texte:String(e?.texte||''),audio:String(e?.audio||''),choix:Array.isArray(e?.choix)?e.choix.map(String):[],reponse:String(e?.reponse||''),explication:String(e?.explication||''),sens_choix:Array.isArray(e?.sens_choix)?e.sens_choix.map(String):[],mots:Array.isArray(e?.mots)?e.mots.map(x=>String(x).trim()).filter(Boolean):[]}}
+const validEx=e=>e.consigne&&e.reponse&&(e.type==='ecrit'||(e.choix.length>=2&&e.choix.includes(e.reponse)));
+function allowedLexicon(nouveaux){
+ const v=(profile?.items||[]).filter(i=>i.type!=='grammar').map(i=>i.expr+(i.meaning?' ('+i.meaning+')':''));
+ const nw=[...(profile?.new_words||[]).map(w=>w.word+(w.meaning_fr?' ('+w.meaning_fr+')':'')),...(Array.isArray(nouveaux)?nouveaux.map(w=>`${w?.mot} (${w?.sens||'mot nouveau'})`):[])];
+ return `Mots : ${v.join(', ')}${nw.length?'\nMots nouveaux déjà présentés : '+nw.join(', '):''}\nMots de base toujours permis : ${[...BASE_WORDS].join(', ')}`;
+}
+function meaningOf(ex,opt){const k=ex.choix.indexOf(opt);const m=k>=0?ex.sens_choix?.[k]:'';return m?` = « ${m} »`:''}
+
+// ---------- Parcours (세종한국어 1 à 4) ----------
+const lpOf=id=>(profile?.lp||[]).find(x=>x.id===id);
+const itemByExpr=e=>(profile?.items||[]).find(i=>i.expr===e);
+const curById=id=>(profile?.cur||[]).find(c=>c.id===id);
+const GLOSS={"자기소개": "자기 (soi) + 소개 (présentation)", "일상생활": "일상 (quotidien) + 생활 (vie)", "위치": "la position, l’emplacement", "물건 사기": "물건 (objet, chose) + 사기 (acheter)", "어제 일과": "어제 (hier) + 일과 (programme de la journée)", "날씨": "le temps qu’il fait", "시간": "l’heure, le temps", "약속": "le rendez-vous, la promesse", "주말 활동": "주말 (week-end) + 활동 (activités)", "복습": "la révision", "안부": "les nouvelles de quelqu’un", "취미": "le loisir, le passe-temps", "음식": "la nourriture", "교통": "les transports", "길 찾기": "길 (chemin) + 찾기 (chercher)", "전화": "le téléphone", "외모": "l’apparence", "가족": "la famille", "여행": "le voyage", "건강": "la santé", "모임": "la réunion entre amis", "고향": "la ville natale", "기분과 감정": "기분 (humeur) + 과 (et) + 감정 (émotions)", "미래": "l’avenir", "직업": "le métier", "좋아하는 것": "좋아하는 (que j’aime) + 것 (chose)", "축하": "les félicitations", "할 일": "할 (à faire) + 일 (chose, travail)", "휴가 계획": "휴가 (vacances) + 계획 (projet)", "쇼핑": "le shopping", "여행과 방문": "여행 (voyage) + 과 (et) + 방문 (visite)", "공공 예절": "공공 (public) + 예절 (politesse)", "생활 습관": "생활 (vie) + 습관 (habitudes)", "물건 찾기": "물건 (objet) + 찾기 (chercher)", "부탁": "la demande de service", "살고 싶은 집": "살고 싶은 (où je veux vivre) + 집 (maison)", "꿈": "le rêve", "근황": "les nouvelles récentes", "외국 생활": "외국 (étranger) + 생활 (vie)", "초대": "l’invitation", "결심": "la résolution", "문화 차이": "문화 (culture) + 차이 (différence)", "감사": "le remerciement", "공공시설 이용": "공공시설 (services publics) + 이용 (utilisation)", "예약": "la réservation", "경험": "l’expérience", "요리": "la cuisine", "영화와 드라마": "영화 (film) + 와 (et) + 드라마 (série)", "패션": "la mode", "성격": "le caractère", "소감": "les impressions"};
+const gloss=ko=>GLOSS[String(ko).replace(/\s*\d+$/,'')]||'';
+const bookName=b=>'Livre '+b;
+function koLine(c){const p=el('p',null,'koline');p.append(el('span',c.ko,'kr'));const g=gloss(c.ko);p.append(document.createTextNode(c.r?' : titre de la leçon en coréen':g?' = '+g:' : titre de la leçon en coréen'));return p}
+const dots=v=>'●'.repeat(Math.round(v||0))+'○'.repeat(5-Math.round(v||0));
+function bookLocked(b){return b>1&&lpOf((b-1)*100+99)?.s!=='terminee'}
+function evalLocked(c){return c.r&&!(profile.cur||[]).filter(x=>x.b===c.b&&!x.r).every(x=>lessonState(x).k==='done')}
+const narrow=()=>!matchMedia('(min-width:1100px)').matches;
+function lessonState(c){
+ const lp=lpOf(c.id);
+ if(lp?.s==='terminee')return {k:'done',lab:'Validée'};
+ if(bookLocked(c.b))return {k:'lock',lab:'🔒 Verrouillée'};
+ if(c.r){
+  const book=(profile.cur||[]).filter(x=>x.b===c.b&&!x.r);
+  return book.every(x=>lessonState(x).k==='done')?{k:'todo',lab:'Évaluation à faire'}:{k:'todo',lab:'À faire en fin de livre'};
+ }
+ const g=c.g||[],known=g.filter(x=>x.item&&itemByExpr(x.item));
+ if(g.length&&known.length===g.length)return {k:'done',lab:'Validée (déjà vue)'};
+ if(lp?.s==='en_cours')return {k:'part',lab:'En cours',p:.5};
+ if(known.length)return {k:'part',lab:`En partie vue (${known.length}/${g.length})`,p:known.length/g.length};
+ return {k:'todo',lab:'À faire'};
+}
+function nextLesson(){
+ const C=profile?.cur||[];
+ return C.find(c=>{const st=lessonState(c);return st.k!=='done'&&st.k!=='lock'&&!evalLocked(c)})||C[C.length-1];
+}
+function lessonVocab(){return (profile?.lp||[]).flatMap(x=>Array.isArray(x.v)?x.v:[])}
+function lessonTask(id,learn){
+ const c=curById(id);if(!c)return FOCUS.auto;
+ if(c.r){
+  const book=(profile.cur||[]).filter(x=>x.b===c.b&&!x.r);
+  return `Évaluation du livre ${c.b} (${c.bt}) : un contrôle qui mélange les notions du livre, sans indice dans les consignes. Notions : ${book.flatMap(x=>x.g.map(g=>g.expr)).join(' ; ')}`;
+ }
+ const g=(c.g||[]).map(x=>`${x.expr} (${x.sens})${x.item&&itemByExpr(x.item)?' [déjà vue]':' [nouvelle]'}`).join(' ; ');
+ return `Leçon ${c.l} du livre ${c.bt} : « ${c.ko} » (${c.t}), niveau ${c.lv}. Thème du vocabulaire : ${c.v}. Notions : ${g}.
+${learn?`Thomas APPREND cette leçon. Remplis "cours" : une introduction de deux phrases, puis pour chaque notion une explication simple en français et deux ou trois exemples courts (coréen + français), et 6 à 10 mots de vocabulaire du thème (forme du dictionnaire + sens). Les exemples et les exercices n'emploient que le lexique autorisé et les mots du "cours". Les exercices vont du plus guidé au plus libre et pratiquent d'abord les notions nouvelles.`:'Thomas RÉVISE cette leçon : fais pratiquer toutes ses notions, du rappel au plus difficile.'}`;
+}
+function startLesson(id,learn){
+ $('focus').value='lecon';$('focus').onchange();$('lesson-pick').value=String(id);$('learn').value=learn?'1':'';
+ tab(1);$('gen').requestSubmit();
+}
+function stateTag(st){return el('span',st.lab,'tag '+(['done','part','lock'].includes(st.k)?st.k:'todo'))}
+const canStart=c=>!bookLocked(c.b)&&!evalLocked(c);
+function renderPath(sel){
+ {const h=new Date().getHours(),g=$('hello');if(g)g.textContent=h<5||h>=18?'bonsoir.':'bonjour.'}
+ const C=profile?.cur||[];
+ const now=$('path-now'),list=$('path-list'),det=$('path-detail');
+ if(!C.length){now.replaceChildren(el('p','Ton parcours apparaîtra ici une fois ta progression chargée.','note'));list.replaceChildren();renderOld();return}
+ const nx=nextLesson(),st=lessonState(nx);
+ if(sel==null&&!narrow())sel=nx.id;
+ now.hidden=!narrow()&&sel===nx.id;
+ $('hero-ko').textContent=nx.ko;
+ const sb=$('side-books');sb.replaceChildren();
+ for(const bk of [...new Set(C.map(c=>c.b))]){const L=C.filter(c=>c.b===bk&&!c.r),d=L.filter(c=>lessonState(c).k==='done').length,x=el('div',null,'sbook');x.append(el('span',(bookLocked(bk)?'🔒 ':'')+bookName(bk)),el('span',`${d}/${L.length}`,'n'));const br=el('div',null,'bar'),bi=el('i');bi.style.width=(d/L.length*100)+'%';br.append(bi);x.append(br);sb.append(x)}$('hero-sub').textContent=`Prochaine étape · ${bookName(nx.b)} · ${nx.r?'évaluation':'leçon '+nx.l}`;
+ const doneN=C.filter(c=>!c.r&&lessonState(c).k==='done').length,tot=C.filter(c=>!c.r).length;
+ const txt=el('div');
+ txt.append(el('p',`${doneN}/${tot} leçons validées · prochaine étape : ${bookName(nx.b)}, ${nx.r?'évaluation':'leçon '+nx.l} · niveau ${nx.lv}`,'note'),el('h2',nx.t,'h2s'),koLine(nx),el('p',st.lab+'.','note'));
+ const bar=el('div',null,'bar');const fill=el('i');fill.style.width=(doneN/tot*100)+'%';bar.append(fill);txt.append(bar);
+ const b=el('div',null,'hbtns');
+ const go=el('button',nx.r?'Passer l\'évaluation':'Apprendre cette leçon','primary');go.type='button';go.onclick=()=>startLesson(nx.id,!nx.r);
+ const see=el('button','Voir la leçon');see.type='button';see.onclick=()=>{renderPath(nx.id);narrow()&&$('path-detail').scrollIntoView({behavior:'smooth'})};
+ const rv=el('button','Révision du jour');rv.type='button';rv.onclick=()=>{$('focus').value='auto';$('focus').onchange();tab(1);$('gen').requestSubmit()};
+ b.append(go,see,rv);now.replaceChildren(txt,b);
+ list.replaceChildren();
+ for(const bk of [...new Set(C.map(c=>c.b))]){
+  const L=C.filter(c=>c.b===bk),card=el('div',null,'card');card.style.setProperty('--lc',['#0052a4','#00a84d','#ef7c1c','#00a5de'][bk-1]||'#0052a4');
+  const dn=L.filter(c=>!c.r&&lessonState(c).k==='done').length,tt=L.filter(c=>!c.r).length;
+  const h=el('div',null,'bookh');const hh=el('h2',null,'h2s');hh.append(document.createTextNode((bookLocked(bk)?'🔒 ':'')+bookName(bk)+' '),el('span',L[0].bt,'bk-ko'));hh.dataset.n=String(bk);h.append(hh,el('span',bookLocked(bk)?`Niveau ${L[0].lv} · se débloque quand tu réussis l'évaluation du livre ${bk-1}`:`Niveau ${L[0].lv} · ${dn}/${tt} validées`,'note'));card.append(h);if(bk===C[0].b)card.append(el('p','세종한국어 = 세종 (Sejong, le roi qui a créé l’alphabet coréen) + 한국어 (langue coréenne) : c’est le nom du manuel officiel des instituts King Sejong, en 4 livres.','bk-note'));
+  const pb=el('div',null,'bar');const pf=el('i');pf.style.width=(dn/tt*100)+'%';pb.append(pf);card.append(pb);
+  const map=el('div',null,'lmap');card.append(map);
+  for(const c of L){
+   const stc=lessonState(c),r=el('button',null,'lrow '+stc.k+(c.id===nx.id?' next':''));r.type='button';r.setAttribute('aria-current',String(sel===c.id));r.dataset.ko=c.r?'복':[...c.ko][0];r.title=`${c.ko} · ${c.t} · ${stc.lab}`;r.style.setProperty('--p',stc.k==='done'?1:stc.p||0);
+   const tt2=el('span',null,'t');tt2.append(document.createTextNode(c.r?'Révision du livre':c.t),el('span',c.ko,'tko'));r.append(el('b',c.r?'★':String(c.l)),tt2,stateTag(stc));
+   r.onclick=()=>{renderPath(c.id);narrow()&&$('path-detail').scrollIntoView({behavior:'smooth',block:'start'})};
+   map.append(r);
+  }
+  list.append(card);
+ }
+ renderOld();
+ det.replaceChildren();
+ const c=curById(sel);if(!c)return;
+ const st2=lessonState(c),card=el('div',null,'card');
+ if(c.id===nx.id)card.classList.add('nextc'),card.append(el('p',`Ta prochaine étape · ${doneN}/${tot} leçons validées`,'note'));
+ card.append(el('p',`${bookName(c.b)} · ${c.r?'révision':'leçon '+c.l} · niveau ${c.lv}`,'note'),el('h2',c.t,'h2s'),koLine(c));
+ const best=lpOf(c.id)?.sc;
+ card.append(el('p',st2.lab+(best!=null?` · meilleur score ${Math.round(best*100)} %`:''),'note'));
+ if(c.v&&!c.r)card.append(el('p','Vocabulaire : '+c.v,'note'));
+ if(c.g?.length){
+  card.append(el('p','Grammaire','mod'));
+  for(const g of c.g){
+   const it=g.item&&itemByExpr(g.item),row=el('div',null,'gram');
+   const ic=el('span',it?'✓':'',it?'gi seen':'gi new');ic.setAttribute('aria-hidden','true');const body=el('div',null,'gb');const ln=el('div');ln.append(el('b',g.expr,'kr'),document.createTextNode(' : '+g.sens));body.append(ln);
+   if(it){const lv=Math.max(0,Math.min(5,Math.round(it.lvl||0))),m=el('div',null,'gm');const seg=el('span',null,'seg');for(let i=0;i<5;i++)seg.append(el('i',null,i<lv?'on':''));m.append(el('span','Déjà vue','gp seen'),seg,el('span',lv?`maîtrise ${lv}/5`:'pas encore maîtrisée','gl'));body.append(m)}
+   else{const m=el('div',null,'gm');m.append(el('span','Nouvelle','gp new'),el('span','tu la découvres dans cette leçon','gl'));body.append(m)}
+   row.append(ic,body);card.append(row);
+  }
+ }
+ const v=lpOf(c.id)?.v||[];
+ if(v.length){card.append(el('p','Mots présentés','mod'));const w=el('div',null,'notions');for(const x of v){const n=el('div',null,'notion');n.append(el('span',x.ko,'ko'),document.createTextNode(x.fr||''));w.append(n)}card.append(w)}
+ const a=el('div',null,'actions');
+ if(!canStart(c)){
+  card.append(el('p',bookLocked(c.b)?`Ce livre se débloque quand tu réussis l'évaluation du livre ${c.b-1} (80 % ou plus).`:'L’évaluation se débloque quand toutes les leçons du livre sont validées.','note'));
+ }else if(c.r){const s1=el('button','Passer l\'évaluation','primary');s1.type='button';s1.onclick=()=>startLesson(c.id,false);a.append(s1)}
+ else{
+  const s1=el('button',st2.k==='done'?'Réviser cette leçon':'Apprendre cette leçon','primary');s1.type='button';s1.onclick=()=>startLesson(c.id,st2.k!=='done');a.append(s1);
+  if(st2.k!=='done'){const s3=el('button','Seulement des exercices');s3.type='button';s3.onclick=()=>startLesson(c.id,false);a.append(s3)}
+ }
+ const s2=el('button','Poser une question');s2.type='button';s2.onclick=()=>{tab(2);$('msg').value=`J'ai une question sur la leçon « ${c.ko} » (${c.t}) : `;$('msg').focus()};
+ a.append(s2);
+ if(c.id===nx.id){const rv2=el('button','Révision du jour');rv2.type='button';rv2.onclick=()=>{$('focus').value='auto';$('focus').onchange();tab(1);$('gen').requestSubmit()};a.append(rv2)}
+ card.append(a);det.append(card);
+}
+function renderOld(){
+ const box=$('path-old-list');box.replaceChildren();
+ let mod=null;
+ for(const l of profile?.lessons||[]){
+  if(l.m!==mod){mod=l.m;box.append(el('p','Module '+mod,'mod'))}
+  const r=el('div',null,'lesson');
+  r.append(el('b',String(l.n)),el('span',l.t),el('span',l.s,'tag '+(/Termin/.test(l.s)?'done':'cur')));box.append(r);
+ }
+}
+function fillLessonPick(){
+ const s=$('lesson-pick');s.replaceChildren();
+ for(const c of (profile?.cur||[]).filter(canStart)){const o=el('option',`${bookName(c.b)} · ${c.r?'évaluation':c.l+'. '+c.t} (${c.ko})`);o.value=String(c.id);s.append(o)}
+ const n=nextLesson();if(n)s.value=String(n.id);
+}
+async function saveLessonResult(){
+ if(!current?.lessonId||current.results.filter(Boolean).length<current.exercices.length)return;
+ const pts=current.results.reduce((a,v)=>a+(v==='correct'?1:v==='presque'?.5:0),0),sc=pts/current.exercices.length;
+ const status=sc>=.8?'terminee':'en_cours';
+ if(!profile)return;
+ let lp=lpOf(current.lessonId);if(!lp){lp={id:current.lessonId,s:'en_cours',sc:null,v:[]};(profile.lp||=[]).push(lp)}
+ lp.sc=Math.max(lp.sc||0,sc);if(status==='terminee')lp.s='terminee';
+ const msg=status==='terminee'?`Leçon validée avec ${Math.round(sc*100)} % ! Elle est cochée dans ton parcours.`:`Score ${Math.round(sc*100)} % : il faut 80 % pour valider la leçon. Refais une série quand tu veux.`;
+ const s=document.querySelector('.score');if(s)s.textContent+=' · '+msg;
+ renderPath();fillLessonPick();
+ if(!mcp||!userId)return;
+ try{await sql(`insert into korean_tutor_lesson_progress(user_id,lesson_id,status,best_score,completed_at) values ('${userId}',${Number(current.lessonId)},'${status}',${sc.toFixed(3)},${status==='terminee'?'now()':'null'}) on conflict (user_id,lesson_id) do update set best_score=greatest(coalesce(korean_tutor_lesson_progress.best_score,0),excluded.best_score),status=case when korean_tutor_lesson_progress.status='terminee' then 'terminee' else excluded.status end,completed_at=coalesce(korean_tutor_lesson_progress.completed_at,excluded.completed_at)`)}
+ catch{warn("Le résultat de la leçon n'a pas pu être enregistré dans Supabase.")}
+}
+async function saveLessonStart(id,vocab){
+ if(!profile)return;
+ let lp=lpOf(id);if(!lp){lp={id,s:'en_cours',sc:null,v:[]};(profile.lp||=[]).push(lp)}
+ const seen=new Set((lp.v||[]).map(x=>x.ko));lp.v=[...(lp.v||[]),...vocab.filter(x=>!seen.has(x.ko))];
+ if(!mcp||!userId)return;
+ try{await sql(`insert into korean_tutor_lesson_progress(user_id,lesson_id,status,vocab) values ('${userId}',${Number(id)},'en_cours',${lit(JSON.stringify(lp.v))}::jsonb) on conflict (user_id,lesson_id) do update set vocab=excluded.vocab`)}catch{}
+}
+function renderCours(box,c){
+ if(!c)return;
+ const k=el('div',null,'card cours');k.append(el('h2','Le cours','h2s'));
+ if(c.intro)k.append(el('p',c.intro));
+ for(const p of c.points||[]){
+  k.append(el('h3',p.notion||''));if(p.explication)k.append(el('p',p.explication));
+  for(const x of p.exemples||[]){const r=el('div',null,'gram'),t=el('span');t.append(el('span',x.ko,'ex-ko'),document.createTextNode(' — '+(x.fr||'')));r.append(speakBtn(x.ko),t);k.append(r)}
+ }
+ if(c.vocabulaire?.length){
+  k.append(el('h3','Vocabulaire'));const g=el('div',null,'words');
+  for(const w of c.vocabulaire){const d=el('div',null,'word');d.append(el('b',w.ko),speakBtn(w.ko),el('span',w.fr||''));g.append(d)}
+  k.append(g);
+ }
+ box.append(k);
+}
+
+// ---------- Exercices ----------
+$('focus').onchange=()=>{$('theme').hidden=$('focus').value!=='libre';$('lesson-pick').hidden=$('focus').value!=='lecon';if($('focus').value!=='lecon')$('learn').value='';if(['auto','erreurs'].includes($('focus').value))$('new-words').checked=false;if(!$('theme').hidden)$('theme').focus()};
+const FOCUS={
+ auto:"Choisis toi-même : d'abord les priorités du plan de révision et les erreurs récentes, puis un peu de consolidation du module 3.",
+ erreurs:'Concentre-toi sur ses erreurs fréquentes et récentes.',
+ permission:'Concentre-toi sur -(으)ㄹ 수 있다/없다, -아/어도 돼요 et -(으)면 안 돼요, et leurs contrastes.',
+ particules:'Concentre-toi sur les particules : 은/는, 이/가, 을/를, 에, 에서, 한테/에게, (으)로, 하고.',
+ vocabulaire:'Concentre-toi sur le vocabulaire pratiqué, surtout les mots du plan de révision.',
+ ecoute:'Concentre-toi sur la compréhension orale (type « ecoute »).'
+};
+$('gen').onsubmit=async ev=>{
+ ev.preventDefault();
+ if(!sample){$('gen-status').textContent="Claude n'est pas disponible ici : ouvre cette page dans claude.ai.";return}
+ const f=$('focus').value,theme=$('theme').value.trim();
+ if(f==='libre'&&!theme){$('gen-status').textContent='Indique un thème.';return}
+ const n=Number($('count').value);
+ const withNew=$('new-words').checked&&!!profile?.nikl?.length;
+ const lessonId=f==='lecon'?Number($('lesson-pick').value):null,learnMode=!!(lessonId&&$('learn').value);
+ $('go').disabled=true;
+ const what=lessonId?(curById(lessonId)?`${learnMode?'ta leçon':'tes exercices sur la leçon'} « ${curById(lessonId).ko} · ${curById(lessonId).t} »`:'ta série'):'ta série';
+ $('gen-status').textContent=`Claude prépare ${what}… (20 à 60 secondes)`;
+ const wait=el('div',null,'card');wait.append(el('h2',`Claude prépare ${what}…`,'h2s'),el('p','Cela prend 20 à 60 secondes. Ta série précédente reste dans l’Historique.','note'));
+ $('series').replaceChildren(wait);$('ex-aside').replaceChildren();if(narrow())$('gen').scrollIntoView({behavior:'smooth',block:'start'});
+ const prompt=`${RULES}
+
+# Profil de Thomas
+${profileText(profile)}
+
+# Lexique autorisé (liste fermée)
+${allowedLexicon(null)}
+Toutes les phrases coréennes (consigne, texte, audio, options, réponse) n'emploient que ces mots, conjugués avec les grammaires du profil, plus le mot nouveau éventuel. Si une idée demande un autre mot, choisis une autre idée.
+
+# Tâche : créer une série de ${n} exercices
+${f==='libre'?'Thème demandé par Thomas : '+theme:f==='lecon'?lessonTask(Number($('lesson-pick').value),!!$('learn').value):FOCUS[f]}
+Varie les types :
+- "choix" : QCM, "choix" a 3 ou 4 options et "reponse" est exactement l'une d'elles. Distracteurs sur une nuance proche.
+- "ecrit" : Thomas écrit en hangeul (traduction français → coréen, phrase à compléter, phrase fautive à corriger). "choix" est vide, "reponse" est une réponse modèle.
+- "ecoute" : "audio" est une phrase ou un mini-dialogue coréen lu à voix haute et caché ; "consigne" pose la question, "choix" a 3 ou 4 options en français, "reponse" est l'une d'elles.
+"texte" : support visible (phrase coréenne, petit texte, phrase française à traduire) ou "". "audio" : "" sauf pour "ecoute". "notion" : la notion avec son identifiant (ex. "G28 -(으)면 안 돼요"). "explication" : en mots simples, pourquoi la bonne réponse convient ET pourquoi le piège le plus tentant ne convient pas (deux ou trois phrases courtes, avec le sens en français de chaque forme).
+"sens_choix" : pour "choix" et "ecoute", la traduction française littérale de chaque option, dans le même ordre que "choix". Sinon [].
+"mots" : la forme du dictionnaire de chaque nom, verbe, adjectif et adverbe coréen utilisé dans l'exercice (consigne, texte, audio, options et réponse), sans les particules ni les terminaisons. Ex. ["도서관","가다"].
+Clarté : une consigne n'a qu'une seule lecture possible et une seule option est correcte. Le français « pouvoir » est ambigu : quand l'exercice oppose capacité (-(으)ㄹ 수 있다) et permission (-아/어도 되다), écris « ai-je le droit de… / est-ce que c'est permis de… » pour la permission et « suis-je capable de… / est-ce possible pour moi de… » pour la capacité, ou donne un contexte qui tranche.
+${withNew?newWordsTask():''}Réponds uniquement avec ce JSON :
+{"titre":"…",${learnMode?'"cours":{"intro":"…","points":[{"notion":"…","explication":"…","exemples":[{"ko":"…","fr":"…"}]}],"vocabulaire":[{"ko":"…","fr":"…"}]},':''}${withNew?'"nouveaux_mots":[{"entry_id":"NIKL-A-…","mot":"…","sens":"sens en français"}],':''}"exercices":[{"type":"choix|ecrit|ecoute","notion":"…","consigne":"…","texte":"…","audio":"…","choix":["…"],"sens_choix":["…"],"reponse":"…","explication":"…","mots":["…"]}]}`;
+ try{
+  const data=await sample.json(prompt,{modelTier:'default',cache:false});
+  const cours=learnMode&&data?.cours&&typeof data.cours==='object'?{intro:String(data.cours.intro||''),points:(Array.isArray(data.cours.points)?data.cours.points:[]).map(p=>({notion:String(p?.notion||''),explication:String(p?.explication||''),exemples:(Array.isArray(p?.exemples)?p.exemples:[]).map(x=>({ko:String(x?.ko||''),fr:String(x?.fr||'')})).filter(x=>x.ko)})),vocabulaire:(Array.isArray(data.cours.vocabulaire)?data.cours.vocabulaire:[]).map(w=>({ko:String(w?.ko||'').trim(),fr:String(w?.fr||'')})).filter(w=>w.ko).slice(0,12)}:null;
+  const nv=[...(withNew&&Array.isArray(data?.nouveaux_mots)?data.nouveaux_mots:[]),...(cours?.vocabulaire||[]).map(w=>({mot:w.ko,sens:w.fr}))];
+  let list=(Array.isArray(data?.exercices)?data.exercices:[]).map(normEx).filter(validEx);
+  if(!list.length)throw {message:'La série reçue était vide. Réessaie.'};
+  // Questions avec un mot hors des leçons : on demande à Claude de refaire seulement celles-là.
+  const bad=list.map((x,k)=>[k,unknownWords(x,nv)]).filter(([,u])=>u.length);
+  if(bad.length){
+   $('gen-status').textContent=`Claude refait ${bad.length} question${bad.length>1?'s':''} qui utilisai${bad.length>1?'en':''}t des mots que tu n'as pas appris…`;
+   try{
+    const fix=await sample.json(`${RULES}
+
+# Lexique autorisé (liste fermée)
+${allowedLexicon(nv)}
+
+# Tâche : refaire des exercices
+Ces exercices utilisent des mots que Thomas n'a pas appris. Réécris chacun avec le même type et la même notion, en n'utilisant QUE le lexique autorisé (plus les particules et terminaisons de ses grammaires). Même format, mêmes champs ("mots" et "sens_choix" compris), dans le même ordre.
+${bad.map(([k,u])=>`- Exercice ${k+1}, mots interdits : ${u.join(', ')}\n${JSON.stringify(list[k])}`).join('\n')}
+Réponds uniquement avec ce JSON : {"exercices":[…]}`,{modelTier:'default',cache:false});
+    const redone=(Array.isArray(fix?.exercices)?fix.exercices:[]).map(normEx);
+    bad.forEach(([k],j)=>{const r=redone[j];if(r&&validEx(r)&&!unknownWords(r,nv).length)list[k]=r});
+   }catch(e){}
+   const still=list.filter(x=>unknownWords(x,nv).length);
+   if(still.length&&still.length<list.length)list=list.filter(x=>!unknownWords(x,nv).length);
+   else still.forEach(x=>x.hors=unknownWords(x,nv));
+  }
+  list.sort((a,b)=>(/^nouveau mot/i.test(a.notion)?1:0)-(/^nouveau mot/i.test(b.notion)?1:0));
+  const allowed=new Map((profile?.nikl||[]).map(w=>[w.id,w]));
+  const nouveaux=withNew&&Array.isArray(data?.nouveaux_mots)?data.nouveaux_mots.filter(w=>allowed.has(String(w?.entry_id))).slice(0,1).map(w=>({entry_id:String(w.entry_id),mot:allowed.get(String(w.entry_id)).w,sens:String(w?.sens||'').slice(0,120)})).filter(w=>w.sens):[];
+  current={key:crypto.randomUUID(),date:new Date().toISOString(),id:null,titre:String(data.titre||'Ta série'),focus:f==='libre'?theme:f==='lecon'?(learnMode?'apprendre ':'lecon ')+lessonId:f,exercices:list,nouveaux,cours,lessonId,results:[],answers:[]};
+  if(cours?.vocabulaire?.length)saveLessonStart(lessonId,cours.vocabulaire);
+  keepLocal();
+  render();
+  $('gen-status').textContent='';
+  saveSet().then(saveNewWords);
+ }catch(e){$('gen-status').textContent=sampleError(e);render();if(current)warn('La nouvelle série n’a pas pu être créée : '+sampleError(e)+' Ta série précédente est réaffichée.')}
+ finally{$('go').disabled=false}
+};
+async function saveSet(){
+ if(!mcp||!userId||!current)return;
+ try{
+  const rows=await sql(`insert into korean_tutor_sets(user_id,focus,title,exercises) values ('${userId}',${lit(current.focus)},${lit(current.titre)},${lit(JSON.stringify(current.exercices))}::jsonb) returning id`);
+  if(uuidOk(rows?.[0]?.id)){current.id=rows[0].id;keepLocal()}else throw new Error('id')
+ }catch(e){warn("La série n'a pas pu être enregistrée dans Supabase : tes réponses resteront sur cet appareil.")}
+}
+async function saveAttempt(i,ans,r){
+ if(!mcp||!userId||!current?.id)return;
+ const ex=current.exercices[i];
+ const tags='ARRAY['+(r.tags||[]).map(lit).join(',')+']::text[]';
+ try{await sql(`insert into korean_tutor_attempts(user_id,set_id,exercise_index,notion,prompt,answer,expected,verdict,feedback,error_tags) values ('${userId}','${current.id}',${i},${lit(ex.notion)},${lit([ex.consigne,ex.texte,ex.audio].filter(Boolean).join(' — '))},${lit(ans)},${lit(ex.reponse)},${lit(r.verdict)},${lit(r.feedback)},${tags})`);
+  profile?.attempts&&profile.attempts.unshift({notion:ex.notion,answer:ans,expected:ex.reponse,verdict:r.verdict,error_tags:r.tags||[]});
+ }catch{warn("Une réponse n'a pas pu être enregistrée dans Supabase. Elle reste dans l'historique de cet appareil.")}
+}
+
+function render(){
+ const box=$('series');box.replaceChildren();
+ if(!current)return;
+ const head=el('div',null,'card series-head');
+ head.append(el('h2',current.titre),el('span','','score'));
+ box.append(head);
+ const side=$('ex-aside');side.replaceChildren();
+ renderCours(side,current.cours);
+ renderNewWords(side,current.nouveaux);
+ current.exercices.forEach((ex,i)=>box.append(card(ex,i)));
+ score();
+}
+function score(){
+ const done=current.results.filter(Boolean),ok=done.filter(v=>v==='correct').length;
+ const s=document.querySelector('.score');if(s)s.textContent=`${done.length}/${current.exercices.length} corrigés · ${ok} juste${ok>1?'s':''}`;
+}
+const LABEL={choix:'Choix multiple',ecrit:'Écriture',ecoute:'Écoute'};
+function card(ex,i){
+ const c=el('article',null,'card ex');
+ c.append(el('p',`${i+1}. ${LABEL[ex.type]} · ${ex.notion}`,'meta'),el('p',ex.consigne,'q'));
+ if(ex.hors?.length)c.append(el('p','Attention : contient un mot hors de tes leçons ('+ex.hors.join(', ')+').','note'));
+ if(ex.texte)c.append(el('p',ex.texte,'support'));
+ if(ex.audio)c.append(speakBtn(ex.audio));else if(hangul(ex.texte))c.append(speakBtn(hangul(ex.texte)));
+ let get;
+ if(ex.choix.length){
+  const g=el('div',null,'choices');let picked=current.answers[i]??null;
+  for(const ch of ex.choix){const b=el('button',ch);b.type='button';b.setAttribute('aria-pressed',String(picked===ch));b.onclick=()=>{picked=ch;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};g.append(b)}
+  c.append(g);get=()=>picked;
+ }else{
+  const t=el('textarea');t.rows=2;t.lang='ko';t.placeholder='Écris ta réponse en hangeul…';t.setAttribute('aria-label','Ta réponse');t.value=current.answers[i]||'';
+  c.append(t);get=()=>t.value.trim();
+ }
+ const fb=el('div');fb.hidden=true;
+ const act=el('div',null,'actions');
+ const chk=el('button','Vérifier','primary');chk.type='button';
+ const ask=el('button','Demander à Claude');ask.type='button';
+ act.append(chk,ask);c.append(act,fb);
+ const show=r=>{
+  fb.hidden=false;fb.className='fb '+r.verdict;
+  fb.replaceChildren(el('strong',{correct:'Juste !',presque:'Presque.',incorrect:'Pas tout à fait.'}[r.verdict]||''));
+  if(r.verdict!=='correct')fb.append(el('div','Réponse attendue : '+ex.reponse+meaningOf(ex,ex.reponse)));
+  const mine=current.answers[i];
+  if(r.verdict!=='correct'&&ex.type!=='ecrit'&&mine&&meaningOf(ex,mine))fb.append(el('div','Ta réponse : '+mine+meaningOf(ex,mine)));
+  if(r.feedback)fb.append(el('div',r.feedback));
+  if(ex.audio)fb.append(el('div','Transcription : '+ex.audio));
+ };
+ if(current.results[i]&&current.feedback?.[i])show(current.feedback[i]);
+ chk.onclick=async()=>{
+  const ans=get();
+  if(!ans){fb.hidden=false;fb.className='fb';fb.textContent='Choisis ou écris une réponse.';return}
+  current.answers[i]=ans;
+  let r;
+  if(ex.type!=='ecrit'){
+   r={verdict:ans.normalize('NFC').trim()===ex.reponse.normalize('NFC').trim()?'correct':'incorrect',feedback:ex.explication,tags:[]};
+  }else{
+   if(!sample){fb.hidden=false;fb.textContent="Claude n'est pas disponible ici.";return}
+   chk.disabled=true;fb.hidden=false;fb.className='fb';fb.textContent='Claude corrige…';
+   try{
+    const j=await sample.json(`${RULES}
+
+# Tâche : corriger une réponse écrite de Thomas
+Consigne : ${ex.consigne}
+${ex.texte?'Support : '+ex.texte+'\n':''}Notion : ${ex.notion}
+Réponse modèle : ${ex.reponse}
+Réponse de Thomas : ${ans}
+
+La réponse modèle n'est qu'une possibilité : accepte toute formulation naturelle et correcte à son niveau.
+- "correct" : juste. - "presque" : sens juste avec une petite faute (espace, orthographe, une particule, faute de frappe probable). - "incorrect" : erreur de grammaire ou de sens.
+Réponds uniquement avec ce JSON : {"verdict":"correct|presque|incorrect","correction":"phrase corrigée la plus proche de la sienne","explication":"2 ou 3 phrases maximum en français","tags":["étiquettes courtes des erreurs, vide si correct"]}`,{modelTier:'default'});
+    const v=['correct','presque','incorrect'].includes(j?.verdict)?j.verdict:'incorrect';
+    r={verdict:v,feedback:(v==='correct'?'':String(j?.correction||'')+'\n')+String(j?.explication||''),tags:Array.isArray(j?.tags)?j.tags.map(String).slice(0,6):[]};
+   }catch(e){fb.textContent=sampleError(e);chk.disabled=false;return}
+   chk.disabled=false;
+  }
+  current.results[i]=r.verdict;(current.feedback||=[])[i]=r;keepLocal();
+  show(r);score();saveAttempt(i,ans,r);saveLessonResult();
+ };
+ ask.onclick=()=>{
+  const ans=current.answers[i],r=current.feedback?.[i];
+  const parts=[`Une question sur cet exercice : « ${ex.consigne} »`];
+  if(ex.texte)parts.push('Support : '+ex.texte);
+  if(ans)parts.push(`J'ai répondu « ${ans} »`+(r?` (corrigé : ${r.verdict}, attendu « ${ex.reponse} »)`:''));
+  parts.push('Peux-tu m’expliquer ?');
+  tab(2);$('msg').value=parts.join('\n');$('msg').focus();
+ };
+ return c;
+}
+
+// ---------- Chat ----------
+const log=$('log');let turns=[],convId=null,loadedConv=null;
+function newConv(){convId=crypto.randomUUID();store.set('tuteur-conv',convId)}
+function md(text){ // mise en forme minimale ; tout est échappé d'abord
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let html='',inList=false;
+ for(const line of esc(text).split('\n')){
+  const it=line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+  if(it){if(!inList){html+='<ul>';inList=true}html+='<li>'+it[1]+'</li>';continue}
+  if(inList){html+='</ul>';inList=false}
+  const h=line.match(/^#{1,4}\s+(.*)$/);
+  if(h)html+='<p><strong>'+h[1]+'</strong></p>';else if(line.trim())html+='<p>'+line+'</p>';
+ }
+ if(inList)html+='</ul>';
+ return html.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+}
+function bubble(role,text){
+ const b=el('div',null,'msg '+(role==='user'?'me':'ai'));
+ if(role==='user')b.textContent=text;else{b.innerHTML=md(text);const k=hangul(text);if(k)b.append(speakBtn(k))}
+ log.append(b);log.scrollTop=log.scrollHeight;return b;
+}
+async function loadChat(force){
+ if(!convId){convId=store.get('tuteur-conv');if(!uuidOk(convId))newConv()}
+ if(!force&&loadedConv===convId)return;
+ loadedConv=convId;turns=[];log.replaceChildren();
+ if(mcp&&userId){
+  try{const rows=await sql(`select role,content from korean_tutor_messages where conversation_id='${convId}' order by created_at limit 200`);
+   for(const r of rows||[])if(r.role==='user'||r.role==='assistant')turns.push({role:r.role,content:String(r.content)});
+  }catch{}
+ }
+ if(!turns.length)bubble('assistant','안녕하세요, Thomas ! Pose-moi une question sur une leçon, demande-moi d’expliquer une erreur, ou dis « on pratique » pour t’entraîner à converser.');
+ for(const t of turns)bubble(t.role,t.content);
+}
+$('reset').onclick=()=>{newConv();loadChat(true)};
+$('msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('chat').requestSubmit()});
+$('chat').onsubmit=async ev=>{
+ ev.preventDefault();
+ const text=$('msg').value.trim();if(!text)return;
+ if(!sample){$('chat-status').textContent="Claude n'est pas disponible ici : ouvre cette page dans claude.ai.";return}
+ $('send').disabled=true;$('chat-status').textContent='';$('msg').value='';
+ bubble('user',text);
+ const out=bubble('assistant','');out.textContent='Claude réfléchit…';
+ const intro=`${RULES}
+
+# Profil de Thomas
+${profileText(profile)}
+
+# Conversation
+Réponds à Thomas. S'il veut pratiquer, pose une ou deux questions à la fois et corrige ses réponses au message suivant.`;
+ const history=turns.slice(-30);
+ try{
+  const {text:reply}=await sample([{role:'user',content:intro},...history,{role:'user',content:text}],{modelTier:'default',cache:false,onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});
+  out.innerHTML=md(reply);const k=hangul(reply);if(k)out.append(speakBtn(k));
+  turns.push({role:'user',content:text},{role:'assistant',content:reply});
+  if(mcp&&userId)sql(`insert into korean_tutor_messages(user_id,conversation_id,role,content) values ('${userId}','${convId}','user',${lit(text)}),('${userId}','${convId}','assistant',${lit(reply)})`).catch(()=>{});
+ }catch(e){out.remove();$('chat-status').textContent=sampleError(e);$('msg').value=text}
+ finally{$('send').disabled=false;$('msg').focus()}
+};
+
+// ---------- Historique ----------
+const fmt=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' à '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const HIST_SQL=`select json_build_object('sets',(select json_agg(x order by x.created_at desc) from (select s.id,s.title,s.focus,s.created_at,s.exercises,(select json_agg(json_build_object('i',a.exercise_index,'answer',a.answer,'verdict',a.verdict,'feedback',a.feedback) order by a.created_at) from korean_tutor_attempts a where a.set_id=s.id) attempts,(select json_agg(json_build_object('entry_id',w.entry_id,'mot',w.word,'sens',w.meaning_fr)) from korean_tutor_new_words w where w.set_id=s.id) nouveaux from korean_tutor_sets s order by s.created_at desc limit 30) x),
+'convs',(select json_agg(x order by x.last desc) from (select conversation_id id,min(created_at) first,max(created_at) last,count(*) n,left((array_agg(content order by created_at))[1],140) preview from korean_tutor_messages where role='user' group by conversation_id order by max(created_at) desc limit 30) x))::text h`;
+let histLoading=false;
+function seriesFromDb(s){
+ const ex=Array.isArray(s.exercises)?s.exercises:[];
+ const results=[],answers=[],feedback=[];
+ for(const a of s.attempts||[]){results[a.i]=a.verdict;answers[a.i]=a.answer;feedback[a.i]={verdict:a.verdict,feedback:a.feedback||''}}
+ return {key:s.id,id:s.id,date:s.created_at,titre:s.title||'Série',focus:s.focus,exercices:ex,nouveaux:s.nouveaux||[],results,answers,feedback};
+}
+async function loadHistory(force){
+ if(histLoading)return;histLoading=true;
+ let sets=[],convs=[],dbOk=false;
+ if(mcp){try{const h=await loadPart(HIST_SQL,'h');sets=(h.sets||[]).map(seriesFromDb);convs=h.convs||[];dbOk=true}catch{}}
+ const ids=new Set(sets.map(s=>s.id));
+ for(const s of store.get('tuteur-historique')||[])if(!s.id||!ids.has(s.id))sets.push(s);
+ sets.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const box=$('h-sets');box.replaceChildren();
+ if(!dbOk)box.append(el('p',"Historique Supabase indisponible pour le moment : seules les séries faites sur cet appareil sont affichées.",'note'));
+ if(!sets.length)box.append(el('p','Aucune série pour l’instant. Crée ta première série dans l’onglet « Exercices adaptés ».','note'));
+ for(const s of sets){
+  const n=s.exercices?.length||0,done=(s.results||[]).filter(Boolean).length,ok=(s.results||[]).filter(v=>v==='correct').length;
+  const r=el('div',null,'hrow'),info=el('div');
+  info.append(el('div',s.titre,'t'),el('div',`${fmt(s.date)} · ${done}/${n} corrigés · ${ok} juste${ok>1?'s':''}`,'d'));
+  const bar=el('div',null,'bar'),fill=el('i');fill.style.width=(n?Math.round(ok/n*100):0)+'%';bar.append(fill);info.append(bar);
+  const btns=el('div',null,'hbtns');
+  const see=el('button','Revoir','small');see.type='button';see.onclick=()=>showDetail(s);
+  const again=el('button','Reprendre','small');again.type='button';again.onclick=()=>{current=JSON.parse(JSON.stringify(s));keepLocal();render();tab(1);window.scrollTo(0,0)};
+  btns.append(see,again);r.append(info,btns);box.append(r);
+ }
+ const cb=$('h-convs');cb.replaceChildren();
+ if(!convs.length)cb.append(el('p',dbOk?'Aucune conversation enregistrée pour l’instant.':'Conversations indisponibles pour le moment.','note'));
+ for(const c of convs){
+  if(!uuidOk(c.id))continue;
+  const r=el('div',null,'hrow'),info=el('div');
+  info.append(el('div','« '+String(c.preview||'')+' »','t'),el('div',`${fmt(c.last)} · ${c.n} message${c.n>1?'s':''}`,'d'));
+  const open=el('button','Ouvrir','small');open.type='button';
+  open.onclick=()=>{convId=c.id;store.set('tuteur-conv',convId);loadedConv=null;tab(2)};
+  r.append(info,open);cb.append(r);
+ }
+ histLoading=false;
+}
+function showDetail(s){
+ const d=$('h-detail');d.replaceChildren();
+ const c=el('div',null,'card');
+ const head=el('div',null,'series-head');head.append(el('h2',s.titre,'h2s'));
+ const close=el('button','Fermer','small');close.type='button';close.onclick=()=>d.replaceChildren();head.append(close);
+ c.append(head,el('p',fmt(s.date),'note'));
+ if(s.nouveaux?.length)c.append(el('p','Mots nouveaux : '+s.nouveaux.map(w=>`${w.mot} (${w.sens})`).join(', ')));
+ const ol=el('ol',null,'review');
+ (s.exercices||[]).forEach((ex,i)=>{
+  const li=el('li');
+  li.append(el('div',ex.consigne,'q'));
+  if(ex.texte)li.append(el('div',ex.texte,'support'));
+  const v=s.results?.[i];
+  li.append(el('div',s.answers?.[i]?`Ta réponse : ${s.answers[i]}`:'Pas de réponse.','note'));
+  const fb=el('div',null,'fb '+(v||''));
+  fb.append(el('strong',{correct:'Juste',presque:'Presque',incorrect:'À revoir'}[v]||'Non corrigé'),el('div','Réponse attendue : '+ex.reponse));
+  const f=s.feedback?.[i]?.feedback||ex.explication;if(f)fb.append(el('div',f));
+  if(ex.audio)fb.append(el('div','Transcription : '+ex.audio));
+  li.append(fb);ol.append(li);
+ });
+ c.append(ol);d.append(c);d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('h-refresh').onclick=()=>loadHistory(true);
+
+// ---------- Démarrage ----------
+function warn(t){const w=$('warn');w.hidden=false;w.textContent=t}
+function showStats(p){
+ const s=$('stats');s.replaceChildren();
+ const done=p.lessons.filter(l=>/Termin/.test(l.s)).length;
+ const items=(p.items||[]).filter(i=>i.stage==='practiced'||i.stage==='introduced').length;
+ const urgent=(p.reviews||[]).filter(r=>/haute/i.test(r.p)).length;
+ for(const [n,l] of [p.cur?.length?[`${p.cur.filter(c=>!c.r&&lessonState(c).k==='done').length}/${p.cur.filter(c=>!c.r).length}`,'leçons Sejong validées']:[`${done}/${p.lessons.length}`,'leçons terminées'],[items,'notions et mots appris'],[urgent,'révisions prioritaires']]){const x=el('span');x.append(el('b',String(n)),document.createTextNode(l));s.append(x)}
+}
+current=store.get('tuteur-serie');if(current?.exercices?.length){current.key||=crypto.randomUUID();render()}else current=null;
+(async()=>{
+ const [s,m,t]=await Promise.all(['sample','mcp','tts'].map(n=>self.claude?.use?.(n)??null));
+ sample=s;mcp=m;tts=t;
+ if(!sample)warn("Claude n'est pas disponible dans cette vue. Ouvre la page dans claude.ai (site, app de bureau ou mobile).");
+ if(!mcp){renderPath();$('stats').textContent='Progression non chargée : connecteur Supabase indisponible.';warn('Le connecteur Supabase n’est pas accessible : le tuteur fonctionne quand même, mais sans tes données exactes et sans enregistrer tes résultats.');return}
+ try{profile=await loadProfile();showStats(profile);fillLessonPick();renderPath()}
+ catch(e){$('stats').textContent='Progression non chargée.';warn('Impossible de lire ta progression dans Supabase pour le moment ('+(e?.message||e?.code||'erreur')+'). Le tuteur fonctionne quand même avec un profil résumé.')}
+})();
+}
+</script>
+</body>
+</html>

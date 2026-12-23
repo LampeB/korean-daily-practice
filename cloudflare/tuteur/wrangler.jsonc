@@ -1,0 +1,16 @@
+{
+  // Les variables ACCESS_AUD, ACCESS_TEAM, ALLOWED_EMAILS et les secrets restent dans Cloudflare (dépôt public).
+  "name": "tuteur-coreen",
+  "main": "dist/worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "SUPABASE_URL": "https://htqmtnapjmivmrjiasyj.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_BWPiFjoghQMgwVGi3HTiCg_Pz5wGQYq",
+    "TUTOR_MODEL": "claude-haiku-5-5"
+  }
+}

@@ -16,3 +16,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run test:e2e
+      - run: npm ci && npm test
+        working-directory: cloudflare/tuteur
